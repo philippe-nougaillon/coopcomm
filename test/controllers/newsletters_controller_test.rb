@@ -3,22 +3,27 @@
 require 'test_helper'
 
 # L'index et la suppression depuis l'administration sont réservés au super_admin,
-# donc hors périmètre. Restent les deux parcours ouverts au public : l'inscription
-# depuis la page d'accueil et le lien de désinscription des mails.
+# donc hors périmètre. Restent l'inscription depuis la page d'accueil, ouverte au
+# public, et la désinscription par le titulaire du compte.
 class NewslettersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @newsletter = newsletters(:bond)
+    @account_holder = users(:administrateur_paris)
   end
 
-  test 'une inscription est supprimée depuis le lien de désinscription' do
+  test 'un abonné se désinscrit de la newsletter depuis son compte' do
+    sign_in @account_holder
+
     assert_difference('Newsletter.count', -1) do
-      delete newsletter_url(@newsletter)
+      delete newsletter_url(newsletters(:paris_admin_account))
     end
 
-    assert_redirected_to root_url
+    assert_redirected_to user_url(@account_holder)
   end
 
   test 'un identifiant d’inscription inconnu redirige sans planter' do
+    sign_in @account_holder
+
     assert_no_difference('Newsletter.count') do
       delete newsletter_url(id: 0)
     end

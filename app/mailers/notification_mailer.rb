@@ -212,8 +212,8 @@ class NotificationMailer < ApplicationMailer
     end
   end
 
-  def welcome_inscription(user)
+  def sign_up_confirmed(user)
     @user = user
-    mail(to: @user.email, bcc: ENV['SUPER_ADMIN'].presence, subject: '[COOPCOMM] Bienvenue !')
+    mail(to: ENV['SUPER_ADMIN'], subject: '[COOPCOMM] Nouvel utilisateur confirmé')
   end
 end

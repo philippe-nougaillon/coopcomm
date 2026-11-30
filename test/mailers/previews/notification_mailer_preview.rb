@@ -47,7 +47,7 @@ class NotificationMailerPreview < ActionMailer::Preview
     NotificationMailer.intervention_pointage_terminee_automatiquement(Intervention.where.not(template_slug:nil).where.not(fin:nil).last, User.last.email)
   end
 
-  def welcome_inscription
-    NotificationMailer.welcome_inscription(User.last)
+  def sign_up_confirmed
+    NotificationMailer.sign_up_confirmed(User.last)
   end
 end

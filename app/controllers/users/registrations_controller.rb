@@ -7,6 +7,7 @@ module Users
 
     def create
       super do |user|
+        Newsletter.create(email: user.email) if user.persisted? && params.dig(:user, :sans_newsletter) != '1'
         next if params.dig(:user, :nom_organisation).present?
 
         user.errors.delete(:services)

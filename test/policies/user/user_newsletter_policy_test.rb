@@ -11,10 +11,10 @@ class UserNewsletterPolicyTest < ActionDispatch::IntegrationTest
 
   test 'accès autorisé pour un utilisateur non connecté sur un abonnement à la newsletter' do
     assert @policy.new?
-    assert @policy.destroy?
   end
 
   test 'accès interdit pour un utilisateur non connecté sur un abonnement à la newsletter' do
     refute @policy.index?
+    refute @policy.destroy?
   end
 end

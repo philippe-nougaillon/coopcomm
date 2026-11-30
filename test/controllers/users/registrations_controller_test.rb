@@ -41,6 +41,12 @@ module Users
       assert_dom 'select[name=?] option[selected]', 'user[noms_services][]', count: 1, text: 'Technique'
     end
 
+    test "le formulaire d'inscription propose de refuser la newsletter par une case décochée" do
+      get new_user_registration_url
+
+      assert_dom 'input[type=checkbox][name=?]:not([checked])', 'user[sans_newsletter]'
+    end
+
     test "une inscription mène à la page de connexion en annonçant le mail de confirmation" do
       post user_registration_url, params: inscription
 
@@ -127,8 +133,8 @@ module Users
 
     # ==================== /TESTS CRITIQUES ====================
 
-    test 'une inscription ne met aucun mail de bienvenue en file avant la confirmation du compte' do
-      assert_no_enqueued_jobs only: WelcomeInscriptionNotificationJob do
+    test 'une inscription ne met aucun avis aux super-administrateurs en file avant la confirmation du compte' do
+      assert_no_enqueued_jobs only: SignUpConfirmedNotificationJob do
         post user_registration_url, params: inscription
       end
     end
@@ -143,6 +149,47 @@ module Users
       post user_registration_url, params: inscription.deep_merge(user: { noms_services: [''] })
 
       assert_dom 'select[name=?] option[selected]', 'user[noms_services][]', count: 0
+    end
+
+    test 'une inscription refusée garde cochée la case de refus de la newsletter' do
+      post user_registration_url, params: inscription.deep_merge(user: { noms_services: [''], sans_newsletter: '1' })
+
+      assert_dom 'input[type=checkbox][name=?][checked]', 'user[sans_newsletter]'
+    end
+
+    test "une inscription abonne l'inscrit à la newsletter" do
+      post user_registration_url, params: inscription
+
+      assert Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
+    end
+
+    test "une inscription qui refuse la newsletter n'y abonne pas l'inscrit" do
+      post user_registration_url, params: inscription.deep_merge(user: { sans_newsletter: '1' })
+
+      assert_redirected_to new_user_session_url
+      assert_not Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
+    end
+
+    test "une inscription refusée n'abonne personne à la newsletter" do
+      post user_registration_url, params: inscription.deep_merge(user: { noms_services: [''] })
+
+      assert_response :unprocessable_content
+      assert_not Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
+    end
+
+    test "une adresse déjà abonnée à la newsletter n'empêche pas l'inscription" do
+      abonnee = newsletters(:bond)
+
+      post user_registration_url, params: inscription.deep_merge(user: { email: abonnee.email })
+
+      assert_redirected_to new_user_session_url
+      assert_equal [abonnee], Newsletter.where(email: abonnee.email).to_a
+    end
+
+    test 'une inscription ne met pas en file le mail de confirmation de la newsletter' do
+      assert_no_enqueued_jobs only: NotifConfirmEmailNewsletterJob do
+        post user_registration_url, params: inscription
+      end
     end
 
     test 'un administrateur désactive son compte' do
@@ -195,7 +242,7 @@ module Users
     def inscription
       { user: { prénom: 'Jeanne', nom: 'Dupont', email: 'jeanne.dupont@exemple.fr',
                 nom_organisation: 'Mairie de Test', noms_services: ['', 'Technique', 'Voirie'],
-                password: 'Motdepasse12!', password_confirmation: 'Motdepasse12!' } }
+                password: 'Motdepasse12!', password_confirmation: 'Motdepasse12!', sans_newsletter: '0' } }
     end
   end
 end

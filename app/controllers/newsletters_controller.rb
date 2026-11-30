@@ -3,7 +3,7 @@
 class NewslettersController < ApplicationController
   before_action :set_newsletter, only: %i[destroy]
   before_action :is_user_authorized
-  skip_before_action :authenticate_user!, only: %i[new destroy]
+  skip_before_action :authenticate_user!, only: %i[new]
 
   trie Newsletter, defaut: 'newsletters.created_at', sens: :desc
 
@@ -68,8 +68,6 @@ class NewslettersController < ApplicationController
   # end
 
   # DELETE /newsletters/1 or /newsletters/1.json
-  # Désinscription par lien anonyme : le slug (UUID non devinable) fait office
-  # de jeton ; un slug inconnu redirige sans erreur.
   def destroy
     return redirect_to(root_path, status: :see_other) if @newsletter.nil?
 
@@ -77,8 +75,7 @@ class NewslettersController < ApplicationController
 
     respond_to do |format|
       format.html do
-        redirect_to user_signed_in? && current_user.super_admin? ? newsletters_path : root_path, status: :see_other,
-                                                                                                 notice: 'Utilisateur désinscrit de la newsletter.'
+        redirect_back_or_to user_path(current_user), status: :see_other, notice: 'Utilisateur désinscrit de la newsletter.'
       end
       format.json { head :no_content }
     end

@@ -5,11 +5,11 @@ require 'test_helper'
 class UserTest < ActiveSupport::TestCase
   include ActionMailer::TestHelper
 
-  test 'un compte créé hors de l’inscription est confirmé d’office, sans jeton ni mail de confirmation, sans mail de bienvenue' do
+  test 'un compte créé hors de l’inscription est confirmé d’office, sans jeton ni mail de confirmation, sans avis aux super-administrateurs' do
     compte = nouveau(rôle: :agent, service_ids: [services(:informatique).id])
 
     assert_no_emails do
-      assert_no_enqueued_jobs only: WelcomeInscriptionNotificationJob do
+      assert_no_enqueued_jobs only: SignUpConfirmedNotificationJob do
         compte.save!
       end
     end
@@ -601,12 +601,20 @@ class UserTest < ActiveSupport::TestCase
 
   # ==================== /TESTS CRITIQUES ====================
 
-  test 'la confirmation de l’adresse met en file le mail de bienvenue' do
+  test 'l’abonnement à la newsletter d’un utilisateur est retrouvé quand son adresse y est écrite avec une autre casse' do
+    assert_equal newsletters(:paris_admin_account), users(:administrateur_paris).newsletter
+  end
+
+  test 'un utilisateur dont l’adresse n’est pas abonnée à la newsletter n’y a aucun abonnement' do
+    assert_nil users(:bond).newsletter
+  end
+
+  test 'la confirmation de l’adresse met en file l’avis d’inscription aux super-administrateurs' do
     inscrit = nouveau(rôle: :administrateur, service_ids: [services(:informatique).id])
     inscrit.save!
     inscrit.update!(confirmed_at: nil)
 
-    assert_enqueued_with(job: WelcomeInscriptionNotificationJob, args: [inscrit]) do
+    assert_enqueued_with(job: SignUpConfirmedNotificationJob, args: [inscrit]) do
       inscrit.confirm
     end
   end

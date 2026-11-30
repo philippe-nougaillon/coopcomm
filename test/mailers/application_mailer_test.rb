@@ -56,7 +56,7 @@ class ApplicationMailerTest < ActionMailer::TestCase
 
   test 'tout nouveau mail de NotificationMailer rejoint la liste des mails portant le logo de leur organisation (critique)' do
     assert_equal NotificationMailer.action_methods.size - 2, MAILS_D_UNE_ORGANISATION.size,
-                 'seules la confirmation de newsletter et la bienvenue à l’inscription ne posent pas d’organisation : un nouveau mail pose @organisation et rejoint la liste'
+                 'seuls la confirmation de newsletter et l’avis d’inscription confirmée ne posent pas d’organisation : un nouveau mail pose @organisation et rejoint la liste'
   end
 
   # ==================== /TESTS CRITIQUES ====================
@@ -111,10 +111,10 @@ class ApplicationMailerTest < ActionMailer::TestCase
     assert_equal 'CoopComm', alt
   end
 
-  test 'le mail de bienvenue à l’inscription porte le logo de CoopComm, même si l’organisation de l’inscrit a le sien' do
+  test 'l’avis d’inscription confirmée porte le logo de CoopComm, même si l’organisation de l’inscrit a le sien' do
     @paris.logo.attach(fixture_file_upload('logo_organisation.png', 'image/png'))
 
-    src, alt = logo_du_mail(NotificationMailer.welcome_inscription(users(:administrateur_paris)))
+    src, alt = logo_du_mail(NotificationMailer.sign_up_confirmed(users(:administrateur_paris)))
 
     assert_includes src, '/CoopComm.png'
     assert_equal 'CoopComm', alt

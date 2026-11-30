@@ -4,7 +4,7 @@ class Newsletter < ApplicationRecord
   extend FriendlyId
   friendly_id :slug_candidates, use: :slugged
 
-  validates :email, uniqueness: true
+  validates :email, uniqueness: { case_sensitive: false }
 
   private
 

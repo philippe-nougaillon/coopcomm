@@ -135,6 +135,15 @@
 
       </div>
 
+      <div class="w-full mb-4 flex items-start gap-2">
+        <%= form.check_box :sans_newsletter,
+              checked: params.dig(:user, :sans_newsletter) == '1',
+              class: "checkbox checkbox-sm checkbox-primary" %>
+        <%= form.label :sans_newsletter, class: "text-sm text-slate-600" do %>
+          Je ne souhaite pas recevoir la newsletter de CoopComm (nouveautés et améliorations de la plateforme)
+        <% end %>
+      </div>
+
       <div class="actions">
         <%= form.submit "S'inscrire", class: "btn btn-primary text-white font-bold w-full shadow-md hover:shadow-lg transition-all" %>
       </div>

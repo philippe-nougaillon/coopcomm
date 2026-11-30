@@ -27,38 +27,34 @@ class NotificationMailerTest < ActionMailer::TestCase
     assert_nil mail.cc
   end
 
-  test 'le mail de bienvenue à l’inscription part de MAIL_FROM vers l’inscrit, le salue par son prénom et mène à la connexion' do
-    inscrit = users(:administrateur_paris)
-    mail = NotificationMailer.welcome_inscription(inscrit)
-
-    assert_equal ENV.fetch('MAIL_FROM'), mail[:from].value
-    assert_equal [inscrit.email], mail.to
-    assert_equal '[COOPCOMM] Bienvenue !', mail.subject
-
-    corps = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
-    assert_equal 'Bienvenue Paris !', corps.at_css('h2').text.squish
-    assert_equal 'http://www.example.com/users/sign_in', corps.at_css('a')['href']
-  end
-
-  test 'le mail de bienvenue à l’inscription part en copie cachée aux super-administrateurs' do
-    précédent = ENV.fetch('SUPER_ADMIN', nil)
+  test 'l’avis d’inscription confirmée part de MAIL_FROM vers les super-administrateurs' do
+    previous = ENV.fetch('SUPER_ADMIN', nil)
     ENV['SUPER_ADMIN'] = 'super-admin@example.test,autre-super-admin@example.test'
 
-    mail = NotificationMailer.welcome_inscription(users(:administrateur_paris))
+    mail = NotificationMailer.sign_up_confirmed(users(:administrateur_paris))
 
-    assert_equal ['super-admin@example.test', 'autre-super-admin@example.test'], mail.bcc
+    assert_equal ENV.fetch('MAIL_FROM'), mail[:from].value
+    assert_equal ['super-admin@example.test', 'autre-super-admin@example.test'], mail.to
+    assert_equal '[COOPCOMM] Inscription confirmée', mail.subject
   ensure
-    ENV['SUPER_ADMIN'] = précédent
+    ENV['SUPER_ADMIN'] = previous
   end
 
-  test 'le mail de bienvenue à l’inscription ne met personne en copie cachée quand la variable SUPER_ADMIN est vide' do
-    précédent = ENV.fetch('SUPER_ADMIN', nil)
-    ENV['SUPER_ADMIN'] = ''
+  test 'l’avis d’inscription confirmée reprend ce que l’inscrit a saisi et mène aux statistiques' do
+    signed_up_user = users(:administrateur_paris)
+    mail = NotificationMailer.sign_up_confirmed(signed_up_user)
 
-    mail = NotificationMailer.welcome_inscription(users(:administrateur_paris))
+    body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
+    assert_equal ['Prénom', signed_up_user.prénom, 'Nom', signed_up_user.nom, 'Email', signed_up_user.email,
+                  'Organisation', 'Mairie de Paris', 'Services', 'Informatique, Service_Paris, Technique',
+                  'Newsletter', 'Inscrit(e)'], body.css('td').map { |cell| cell.text.squish }
+    assert_equal 'http://www.example.com/admin/stats', body.at_css('a')['href']
+  end
 
-    assert_nil mail.bcc
-  ensure
-    ENV['SUPER_ADMIN'] = précédent
+  test 'l’avis d’inscription confirmée dit quand l’inscrit n’est pas inscrit à la newsletter' do
+    mail = NotificationMailer.sign_up_confirmed(users(:bond))
+
+    body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
+    assert_equal 'Non inscrit(e)', body.css('td').last.text.squish
   end
 end

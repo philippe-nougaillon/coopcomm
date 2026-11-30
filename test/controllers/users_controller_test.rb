@@ -148,6 +148,28 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_dom 'a[href=?][data-turbo-method=delete]', user_registration_path, count: 0
   end
 
+  test 'la fiche de l’utilisateur connecté abonné à la newsletter propose de s’en désinscrire' do
+    get user_url(users(:administrateur_paris))
+
+    assert_dom 'a[href=?][data-turbo-method=delete]', newsletter_path(newsletters(:paris_admin_account))
+  end
+
+  test 'la fiche d’un autre utilisateur abonné à la newsletter ne propose pas de l’en désinscrire' do
+    get user_url(users(:martin_technique_paris))
+
+    assert_response :success
+    assert_dom 'a[href=?]', newsletter_path(newsletters(:martin_account)), count: 0
+  end
+
+  test 'la fiche de l’utilisateur connecté qui n’est pas abonné à la newsletter ne propose pas de s’en désinscrire' do
+    sign_in @user
+
+    get user_url(@user)
+
+    assert_response :success
+    assert_dom 'a[href^=?][data-turbo-method=delete]', '/newsletters/', count: 0
+  end
+
   test 'la liste des services du formulaire de création ne propose aucune option vide' do
     get admin_create_new_user_url
 
