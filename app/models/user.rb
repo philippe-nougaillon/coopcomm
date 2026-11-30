@@ -405,10 +405,6 @@ class User < ApplicationRecord
     administrateur? && User.administrateur.by_service(organisation&.services).where.not(id: id).none?
   end
 
-  def newsletter
-    Newsletter.find_by('lower(email) = lower(?)', email)
-  end
-
   private
 
   def slug_candidates

@@ -4,7 +4,7 @@ require 'test_helper'
 
 class UserNewsletterPolicyTest < ActionDispatch::IntegrationTest
   def setup
-    newsletter = newsletters(:bond)
+    newsletter = users(:bond).email
 
     @policy = NewsletterPolicy.new(nil, newsletter)
   end
@@ -16,5 +16,6 @@ class UserNewsletterPolicyTest < ActionDispatch::IntegrationTest
   test 'accès interdit pour un utilisateur non connecté sur un abonnement à la newsletter' do
     refute @policy.index?
     refute @policy.destroy?
+    refute @policy.destroy_blocked?
   end
 end

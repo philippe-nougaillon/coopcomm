@@ -51,14 +51,16 @@
       </td>
     </tr>
 
-    <tr>
-      <td style="padding: 12px 0; font-weight: 600; color: #64748b;">
-        Newsletter
-      </td>
-      <td style="padding: 12px 0; color: #0f172a; text-align: right;">
-        <%= @user.newsletter ? 'Inscrit(e)' : 'Non inscrit(e)' %>
-      </td>
-    </tr>
+    <% if BrevoNewsletter.configured? %>
+      <tr>
+        <td style="padding: 12px 0; font-weight: 600; color: #64748b;">
+          Newsletter
+        </td>
+        <td style="padding: 12px 0; color: #0f172a; text-align: right;">
+          <%= { true => 'Inscrit(e)', false => 'Non inscrit(e)' }.fetch(@subscribed, 'Brevo n’a pas répondu') %>
+        </td>
+      </tr>
+    <% end %>
   </tbody>
 </table>
 

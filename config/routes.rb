@@ -137,7 +137,9 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :newsletters, only: %i[index new destroy]
+  resources :newsletters, only: %i[index new]
+  delete 'newsletters', to: 'newsletters#destroy'
+  delete 'newsletters/blocked', to: 'newsletters#destroy_blocked', as: :blocked_newsletters
 
   resources :services, except: %i[index]
   resources :warehouses, except: %i[index], path: 'sites'

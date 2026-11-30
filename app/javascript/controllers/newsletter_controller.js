@@ -9,7 +9,7 @@ export default class extends Controller {
     const email = this.emailTarget
 
     if (email.checkValidity()) {
-      this.resultTarget.src = `/newsletters/new?email=${email.value}`;
+      this.resultTarget.src = `/newsletters/new?email=${encodeURIComponent(email.value)}`;
     }
   }
 

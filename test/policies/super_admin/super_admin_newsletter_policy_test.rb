@@ -9,7 +9,7 @@ class SuperAdminNewsletterPolicyTest < ActionDispatch::IntegrationTest
     @super_admin_initial = ENV.fetch('SUPER_ADMIN', nil)
     ENV['SUPER_ADMIN'] = super_admin.email
 
-    newsletter = newsletters(:bond)
+    newsletter = users(:bond).email
 
     @policy = NewsletterPolicy.new(super_admin, newsletter)
   end
@@ -23,5 +23,6 @@ class SuperAdminNewsletterPolicyTest < ActionDispatch::IntegrationTest
     assert @policy.index?
     assert @policy.new?
     assert @policy.destroy?
+    assert @policy.destroy_blocked?
   end
 end

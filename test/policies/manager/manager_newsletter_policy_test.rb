@@ -6,8 +6,8 @@ class ManagerNewsletterPolicyTest < ActionDispatch::IntegrationTest
   def setup
     manager = users(:hidalgo)
 
-    newsletter = newsletters(:bond)
-    own_newsletter = newsletters(:hidalgo_account)
+    newsletter = users(:bond).email
+    own_newsletter = manager.email
 
     @policy = NewsletterPolicy.new(manager, newsletter)
     @policy_myself = NewsletterPolicy.new(manager, own_newsletter)
@@ -20,6 +20,7 @@ class ManagerNewsletterPolicyTest < ActionDispatch::IntegrationTest
   test 'accès interdit pour un manager sur un abonnement à la newsletter' do
     refute @policy.index?
     refute @policy.destroy?
+    refute @policy.destroy_blocked?
   end
 
   test 'accès autorisé pour un manager sur son propre abonnement à la newsletter' do

@@ -214,6 +214,7 @@ class NotificationMailer < ApplicationMailer
 
   def sign_up_confirmed(user)
     @user = user
+    @subscribed = BrevoNewsletter.subscribed?(user.email)
     mail(to: ENV['SUPER_ADMIN'], subject: '[COOPCOMM] Nouvel utilisateur confirmé')
   end
 end

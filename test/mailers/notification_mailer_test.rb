@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require_relative '../support/fake_brevo'
 
 class NotificationMailerTest < ActionMailer::TestCase
+  include FakeBrevo
+
   test 'le mail de cotation envoyée est adressé au destinataire, met en copie son émetteur, cite la référence de la cotation et joint son PDF' do
     cotation = cotations(:cotation_paris)
     mail = NotificationMailer.cotation_envoyee(cotation, 'client@example.com', 'emetteur@example.com')
@@ -35,13 +38,14 @@ class NotificationMailerTest < ActionMailer::TestCase
 
     assert_equal ENV.fetch('MAIL_FROM'), mail[:from].value
     assert_equal ['super-admin@example.test', 'autre-super-admin@example.test'], mail.to
-    assert_equal '[COOPCOMM] Inscription confirmée', mail.subject
+    assert_equal '[COOPCOMM] Nouvel utilisateur confirmé', mail.subject
   ensure
     ENV['SUPER_ADMIN'] = previous
   end
 
   test 'l’avis d’inscription confirmée reprend ce que l’inscrit a saisi et mène aux statistiques' do
     signed_up_user = users(:administrateur_paris)
+    stub_brevo_subscriber(signed_up_user.email)
     mail = NotificationMailer.sign_up_confirmed(signed_up_user)
 
     body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
@@ -56,5 +60,21 @@ class NotificationMailerTest < ActionMailer::TestCase
 
     body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
     assert_equal 'Non inscrit(e)', body.css('td').last.text.squish
+  end
+
+  test 'l’avis d’inscription confirmée dit quand Brevo n’a pas répondu sur la newsletter' do
+    stub_request(:get, brevo_contact_url(users(:bond).email)).to_timeout
+    mail = NotificationMailer.sign_up_confirmed(users(:bond))
+
+    body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
+    assert_equal ['Newsletter', 'Brevo n’a pas répondu'], body.css('td').map { |cell| cell.text.squish }.last(2)
+  end
+
+  test 'l’avis d’inscription confirmée ne parle pas de la newsletter quand Brevo n’est pas réglé' do
+    ENV.delete('BREVO_API_KEY')
+    mail = NotificationMailer.sign_up_confirmed(users(:bond))
+
+    body = Nokogiri::HTML((mail.html_part || mail).body.to_s).at_css('.email-body')
+    assert_not_includes body.css('td').map { |cell| cell.text.squish }, 'Newsletter'
   end
 end

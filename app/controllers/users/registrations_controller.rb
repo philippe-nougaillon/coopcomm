@@ -7,7 +7,9 @@ module Users
 
     def create
       super do |user|
-        Newsletter.create(email: user.email) if user.persisted? && params.dig(:user, :sans_newsletter) != '1'
+        if user.persisted? && BrevoNewsletter.configured? && params.dig(:user, :sans_newsletter) != '1'
+          SubscribeToNewsletterJob.perform_later(user.email)
+        end
         next if params.dig(:user, :nom_organisation).present?
 
         user.errors.delete(:services)

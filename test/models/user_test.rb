@@ -601,14 +601,6 @@ class UserTest < ActiveSupport::TestCase
 
   # ==================== /TESTS CRITIQUES ====================
 
-  test 'l’abonnement à la newsletter d’un utilisateur est retrouvé quand son adresse y est écrite avec une autre casse' do
-    assert_equal newsletters(:paris_admin_account), users(:administrateur_paris).newsletter
-  end
-
-  test 'un utilisateur dont l’adresse n’est pas abonnée à la newsletter n’y a aucun abonnement' do
-    assert_nil users(:bond).newsletter
-  end
-
   test 'la confirmation de l’adresse met en file l’avis d’inscription aux super-administrateurs' do
     inscrit = nouveau(rôle: :administrateur, service_ids: [services(:informatique).id])
     inscrit.save!

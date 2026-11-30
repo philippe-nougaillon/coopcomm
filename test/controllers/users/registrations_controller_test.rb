@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require_relative '../../support/fake_brevo'
 
 module Users
   class RegistrationsControllerTest < ActionDispatch::IntegrationTest
+    include FakeBrevo
+
     setup do
       @app_instance = ENV.fetch('APP_INSTANCE', nil)
       ENV['APP_INSTANCE'] = 'demo'
@@ -45,6 +48,15 @@ module Users
       get new_user_registration_url
 
       assert_dom 'input[type=checkbox][name=?]:not([checked])', 'user[sans_newsletter]'
+    end
+
+    test "le formulaire d'inscription ne parle pas de la newsletter quand Brevo n'est pas réglé" do
+      ENV.delete('BREVO_API_KEY')
+
+      get new_user_registration_url
+
+      assert_response :success
+      assert_dom 'input[name=?]', 'user[sans_newsletter]', count: 0
     end
 
     test "une inscription mène à la page de connexion en annonçant le mail de confirmation" do
@@ -157,33 +169,36 @@ module Users
       assert_dom 'input[type=checkbox][name=?][checked]', 'user[sans_newsletter]'
     end
 
-    test "une inscription abonne l'inscrit à la newsletter" do
-      post user_registration_url, params: inscription
-
-      assert Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
+    test "une inscription met en file l'abonnement de l'inscrit à la newsletter" do
+      assert_enqueued_with(job: SubscribeToNewsletterJob, args: ['jeanne.dupont@exemple.fr']) do
+        post user_registration_url, params: inscription
+      end
     end
 
     test "une inscription qui refuse la newsletter n'y abonne pas l'inscrit" do
-      post user_registration_url, params: inscription.deep_merge(user: { sans_newsletter: '1' })
+      assert_no_enqueued_jobs only: SubscribeToNewsletterJob do
+        post user_registration_url, params: inscription.deep_merge(user: { sans_newsletter: '1' })
+      end
 
       assert_redirected_to new_user_session_url
-      assert_not Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
     end
 
     test "une inscription refusée n'abonne personne à la newsletter" do
-      post user_registration_url, params: inscription.deep_merge(user: { noms_services: [''] })
+      assert_no_enqueued_jobs only: SubscribeToNewsletterJob do
+        post user_registration_url, params: inscription.deep_merge(user: { noms_services: [''] })
+      end
 
       assert_response :unprocessable_content
-      assert_not Newsletter.exists?(email: 'jeanne.dupont@exemple.fr')
     end
 
-    test "une adresse déjà abonnée à la newsletter n'empêche pas l'inscription" do
-      abonnee = newsletters(:bond)
+    test "une inscription n'abonne personne à la newsletter quand Brevo n'est pas réglé" do
+      ENV.delete('BREVO_API_KEY')
 
-      post user_registration_url, params: inscription.deep_merge(user: { email: abonnee.email })
+      assert_no_enqueued_jobs only: SubscribeToNewsletterJob do
+        post user_registration_url, params: { user: inscription[:user].except(:sans_newsletter) }
+      end
 
       assert_redirected_to new_user_session_url
-      assert_equal [abonnee], Newsletter.where(email: abonnee.email).to_a
     end
 
     test 'une inscription ne met pas en file le mail de confirmation de la newsletter' do

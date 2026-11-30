@@ -238,8 +238,8 @@
         <% end %>
       <% end %>
 
-      <% if @user == current_user && (newsletter = @user.newsletter) %>
-        <%= link_to newsletter_path(newsletter), data: { turbo_method: :delete, turbo_confirm: "Se désinscrire de la newsletter de CoopComm ?" }, class: "btn" do %>
+      <% if @user == current_user && BrevoNewsletter.subscribed?(@user.email) %>
+        <%= link_to newsletters_path(email: @user.email), data: { turbo_method: :delete, turbo_confirm: "Se désinscrire de la newsletter de CoopComm ?" }, class: "btn" do %>
           <%= embedded_svg "icons/newspaper.svg", class: "w-6 h-6 fill-current transition-colors duration-200 text-sm" %>
           Se désinscrire de la newsletter
         <% end %>
