@@ -12,6 +12,11 @@ require 'capybara/dsl'
 require 'webmock/minitest' # Permet de stopper les requêtes en dehors du serveur (Ex: API météo)
 require_relative 'failed_tests_reporter'
 
+# Héritées de .env, elles montreraient la newsletter en local et la cacheraient en
+# CI : un test qui en a besoin les pose par test/support/fake_brevo.rb.
+ENV.delete('BREVO_API_KEY')
+ENV.delete('BREVO_LIST_ID')
+
 # Le hook global posé par `sign_in` est drainé par la 1re requête venue : sous
 # `test:all`, une requête navigateur retardataire volait le login du test
 # d'intégration suivant. La file est rendue invisible hors du thread de test.

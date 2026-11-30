@@ -2,12 +2,14 @@
 
 require 'test_helper'
 require_relative '../support/faux_modele'
+require_relative '../support/fake_brevo'
 
 # Sentinelle des tris : chaque colonne déclarée par un contrôleur est exercée sur
 # la page qui l'affiche, dans les deux sens. Une colonne ajoutée plus tard entre
 # automatiquement dans le test.
 class TrisTest < ActionDispatch::IntegrationTest
   include FauxModele
+  include FakeBrevo
 
   # `super_admin?` lit une variable d'environnement, absente de la CI : sans ça
   # l'index des newsletters y répond une redirection Pundit. De même, sans IA
@@ -16,6 +18,7 @@ class TrisTest < ActionDispatch::IntegrationTest
     @super_admin_initial = ENV.fetch('SUPER_ADMIN', nil)
     ENV['SUPER_ADMIN'] = users(:philippe_super_admin).email
     brancher_faux_modele
+    stub_brevo_subscribers
   end
 
   teardown do
@@ -208,7 +211,7 @@ class TrisTest < ActionDispatch::IntegrationTest
        convention_path(conventions(:convention_paris))],
       ['analyses de conventions', ConventionsController, 'Convention', users(:hidalgo), analyses_conventions_path],
       ['notifications', MailLogsController, 'MailLog', users(:hidalgo), mail_logs_path],
-      ['newsletters', NewslettersController, 'Newsletter', users(:philippe_super_admin), newsletters_path],
+      ['newsletters', NewslettersController, 'BrevoNewsletter', users(:philippe_super_admin), newsletters_path],
       ['CRM adhérent : devis', AdherentCrmController, 'Cotation', users(:weil), adherent_crm_path],
       ['CRM adhérent : commandes', AdherentCrmController, 'Commande', users(:weil),
        adherent_crm_path(tab: 'commandes')],

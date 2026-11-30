@@ -1,11 +1,30 @@
-<tr id="<%= dom_id newsletter %>" class="hover:bg-base-300">
+<tr class="hover:bg-base-300">
   <td>
-    <%= time_ago_in_words newsletter.created_at %>
+    <%= time_ago_in_words newsletter[:created_at] %>
   </td>
   <td>
-    <%= newsletter.email %>
+    <%= newsletter[:email] %>
   </td>
-  <td>
-    <%= link_to "[X]", newsletter_path(newsletter), 'data-turbo-method': :delete, 'data-turbo-confirm': "Veuillez confirmer la suppression de la newsletter", class:"btn btn-ghost btn-sm" %>
-  </td>
+  <% if newsletter[:blocked] %>
+    <td>
+      <% if newsletter[:reason] %>
+        <%= newsletter[:reason] %><%= " le #{l newsletter[:blocked_at].to_date}" if newsletter[:blocked_at] %>
+      <% else %>
+        Raison introuvable chez Brevo sur les 90 derniers jours
+      <% end %>
+    </td>
+    <td class="text-right">
+      <%= link_to newsletters_path(email: newsletter[:email]), data: { turbo_method: :delete, turbo_confirm: "Retirer #{newsletter[:email]} des adresses bloquées ? Elle quittera la liste de la newsletter." }, class: "btn btn-soft btn-error btn-sm hover:!text-white" do %>
+        <%= embedded_svg "icons/delete.svg", class: "w-5 h-5 fill-current transition-colors duration-200 text-sm" %>
+        Retirer de la liste
+      <% end %>
+    </td>
+  <% else %>
+    <td class="text-right">
+      <%= link_to newsletters_path(email: newsletter[:email]), data: { turbo_method: :delete, turbo_confirm: "Désinscrire #{newsletter[:email]} de la newsletter ?" }, class: "btn btn-soft btn-error btn-sm hover:!text-white" do %>
+        <%= embedded_svg "icons/person_off.svg", class: "w-5 h-5 fill-current transition-colors duration-200 text-sm" %>
+        Désinscrire
+      <% end %>
+    </td>
+  <% end %>
 </tr>

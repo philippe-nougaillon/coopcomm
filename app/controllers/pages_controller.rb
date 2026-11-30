@@ -49,9 +49,7 @@ class PagesController < ApplicationController
 
   def aide; end
 
-  def welcome
-    @newsletter = Newsletter.new
-  end
+  def welcome; end
 
   def solution; end
 

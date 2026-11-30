@@ -163,6 +163,13 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_template layout: 'layouts/welcome'
   end
 
+  test 'la page de bienvenue propose de s’inscrire à la newsletter même quand Brevo n’est pas réglé' do
+    get welcome_url
+
+    assert_not_predicate BrevoNewsletter, :configured?
+    assert_dom 'form#nouvelle_newsletter input[type=email]'
+  end
+
   test 'les pages solution, tarifs et contact sont affichées sans être connecté' do
     %i[solution_url tarifs_url contact_url].each do |route|
       get send(route)

@@ -3,21 +3,45 @@
     <h1 class="text-2xl sm:text-4xl text-primary font-bold">Newsletters</h1>
   </div>
   <div class="divider"></div>
+  <h2 class="text-lg font-bold mb-2">Inscrits (<%= @subscribers.size %>)</h2>
   <div class="overflow-x-auto">
     <table class="table table-sm">
       <thead class="bg-slate-100">
         <tr>
-          <%= th_tri 'Il y a', colonne: 'newsletters.created_at' %>
-          <%= th_tri 'Email', colonne: 'newsletters.email' %>
+          <%= th_tri 'Il y a', colonne: 'created_at' %>
+          <%= th_tri 'Email', colonne: 'email' %>
           <th></th>
         </tr>
       </thead>
       <tbody>
-        <%= render @newsletters %>
+        <%= render partial: 'newsletter', collection: @subscribers %>
       </tbody>
     </table>
   </div>
-  <% if @newsletters.any? %>
+  <% if @subscribers.any? %>
     <%= link_to "Exporter les newsletters en XLS", url_for(format: :xls), class: "text-sm btn btn-sm btn-outline btn-success hover:text-white! mt-4" %>
+  <% end %>
+
+  <% if @blocked.any? %>
+    <h2 class="text-lg font-bold mt-10 mb-2">Adresses bloquées par Brevo (<%= @blocked.size %>)</h2>
+    <div class="overflow-x-auto">
+      <table class="table table-sm">
+        <thead class="bg-slate-100">
+          <tr>
+            <%= th_tri 'Il y a', colonne: 'created_at' %>
+            <%= th_tri 'Email', colonne: 'email' %>
+            <th>Raison</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: 'newsletter', collection: @blocked %>
+        </tbody>
+      </table>
+    </div>
+    <%= link_to blocked_newsletters_path, data: { turbo_method: :delete, turbo_confirm: "Retirer #{pluralize(@blocked.size, 'adresse bloquée', plural: 'adresses bloquées')} de la liste de la newsletter ?" }, class: "btn btn-soft btn-error btn-sm hover:!text-white mt-4" do %>
+      <%= embedded_svg "icons/delete.svg", class: "w-5 h-5 fill-current transition-colors duration-200 text-sm" %>
+      Retirer toutes les adresses bloquées
+    <% end %>
   <% end %>
 </div>
