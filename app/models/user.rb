@@ -41,6 +41,7 @@ class User < ApplicationRecord
   has_many :messages, -> { message }, dependent: :destroy, foreign_key: :to_id, class_name: 'Message'
   has_many :absences, dependent: :destroy
   has_many :conventions, dependent: :destroy
+  has_many :conventions_deposees, class_name: 'Convention', foreign_key: :deposant_id, dependent: :nullify, inverse_of: :deposant
   has_many :user_services, dependent: :destroy
   has_many :services, through: :user_services, dependent: :destroy
 
@@ -225,9 +226,9 @@ class User < ApplicationRecord
     end
   end
 
-  def new_messages?
+  def messages_non_lus
     # On récupère les messages de l'utilisateur non lues. Filtrage des from_id par service pour éviter les utilisateurs supprimés.
-    Message.message.where(to_id: id, from_id: User.by_service(services).ids, read_at: nil).any?
+    Message.message.where(to_id: id, from_id: User.by_service(services), read_at: nil)
   end
 
   def current_absence(date = Date.today, periode = nil)
@@ -386,6 +387,27 @@ class User < ApplicationRecord
       self.organisation.services.ordered
     else
       self.services.ordered
+    end
+  end
+
+  def is_aibot?
+    self.id == ENV["UUID_AIBOT"].to_i
+  end
+
+  # Recherche souple pour AÏBBO : nom, prénom ou les deux, sans tenir compte de la casse ni des accents.
+  # Peut retourner plusieurs utilisateurs avec le nom/prénom donné
+  def self.search_with_generic_name(texte)
+    where("unaccent(CONCAT(users.nom, ' ', users.prénom, ' ', users.nom)) ILIKE unaccent(?)", "%#{sanitize_sql_like(texte.strip)}%")
+  end
+
+  # Les comptes dont `UserPolicy#show?` ouvre la fiche.
+  def self.visible_to(user)
+    if user.administrateur?
+      by_service(Service.where(organisation_id: user.organisation&.id))
+    elsif user.manager?
+      by_service(user.services)
+    else
+      where(id: user.id)
     end
   end
 

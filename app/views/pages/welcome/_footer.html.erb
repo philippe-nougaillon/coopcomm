@@ -39,7 +39,7 @@
       <p class="mb-2 text-sm">
         <b>S'inscrire à la Newsletter</b> pour recevoir les dernières actualités
       </p>
-      <%= form_with(model: @newsletter, id: "nouvelle_newsletter", method: "post",
+      <%= form_with(url: newsletters_path, id: "nouvelle_newsletter", method: "post",
             html: { autocomplete: "off", class: "w-full flex flex-col justify-center",
                     onsubmit: "event.preventDefault();", "data-controller": "newsletter" }) do |form| %>
         <input id="newsletter_form_email" type="email" placeholder="Entrez votre adresse email"

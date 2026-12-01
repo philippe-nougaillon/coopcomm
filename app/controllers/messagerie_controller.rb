@@ -8,39 +8,19 @@ class MessagerieController < ApplicationController
 
   # Accueil de la messagerie : liste des discussions récentes (sans interlocuteur sélectionné)
   def index
-    recent_messages = Message
-                      .where(from_id: current_user.id)
-                      .or(Message.where(to_id: current_user.id))
-                      .message
-                      .order(created_at: :desc)
+    @discussions = DiscussionsRecentes.call(current_user)
 
-    @last_messages = {}
-    ordered_user_ids = []
-
-    recent_messages.each do |notif|
-      # Détermine qui est l'interlocuteur avec l'utilisateur courant
-      interlocutor_id = notif.from_id == current_user.id ? notif.to_id : notif.from_id
-
-      unless @last_messages.key?(interlocutor_id)
-        @last_messages[interlocutor_id] = notif
-        ordered_user_ids << interlocutor_id
-      end
-    end
-
-    users_by_id = User
-                  .where(id: ordered_user_ids)
-                  .with_attached_profile_picture
-                  .index_by(&:id)
-
-    @recent_conversations = ordered_user_ids.map { |id| users_by_id[id] }.compact
-
-    # Compte les messages non lus envoyés par chaque utilisateur à l'utilisateur actuel
-    @unread_counts = Message.message.where(to_id: current_user.id, read_at: nil).group(:from_id).count
+    dernières_par_service = Message
+                            .annonces_pour(current_user)
+                            .annonce
+                            .select('DISTINCT ON (to_id) id')
+                            .order(:to_id, created_at: :desc)
+    @annonces = Message.where(id: dernières_par_service).ordered
   end
 
   # Conversation avec un interlocuteur donné
   def conversation
-    @destinataire = joignables.find_by(slug: params[:to_user_slug])
+    @destinataire = joinables_et_aibot.find_by(slug: params[:to_user_slug])
 
     # Interlocuteur inexistant ou soi-même → retour à l'accueil de la messagerie
     return redirect_to(messagerie_path) if @destinataire.nil? || @destinataire.id == current_user.id
@@ -51,6 +31,11 @@ class MessagerieController < ApplicationController
                 .or(Message.where(from_id: @destinataire.id, to_id: current_user.id))
                 .message
                 .order(:created_at)
+
+    # Message de bienvenue d'aibot pour la première fois
+    if @messages.empty? && @destinataire.is_aibot?
+      Message.create(message: "Bonjour #{current_user.nom_prénom}, je m'appelle AÏBBO. Je réponds à vos questions sur les interventions que vous pouvez voir dans CoopComm.\nComment puis-je vous aider ?\nVous pouvez me demander par exemple : « Combien d'interventions ont été terminées ce mois-ci ? »", from_id: ENV["UUID_AIBOT"], to_id: current_user.id)
+    end
 
     unread_messages = @messages.select { |n| n.to_id == current_user.id && n.read_at.nil? }
 
@@ -66,10 +51,21 @@ class MessagerieController < ApplicationController
     return unless params[:message].present? && params[:to_user_slug].present? && (params[:to_user_slug] != current_user.slug)
 
     # Le destinataire doit être joignable (to_id forgeable : inter-organisations sinon)
-    destinataire = joignables.find_by(slug: params[:to_user_slug])
+    destinataire = joinables_et_aibot.find_by(slug: params[:to_user_slug])
     return if destinataire.nil?
 
-    Message.create!(message: params[:message], from_id: current_user.id, to_id: destinataire.id)
+    message = Message.create!(message: params[:message], from_id: current_user.id, to_id: destinataire.id)
+    
+    if message.valid?
+      if destinataire.is_aibot?
+        session[:niveau_aibbo] = params[:niveau] if Aibbo::Repondre::NIVEAUX.key?(params[:niveau])
+        RepondreAibboJob.perform_later(current_user, message, session[:niveau_aibbo])
+      end
+
+      head :created
+    else
+      head :bad_request
+    end
   end
 
   def mark_as_read
@@ -87,9 +83,9 @@ class MessagerieController < ApplicationController
   end
 
   def search_contact
-    @users = User
-             .by_service(current_user.services)
+    @users = joignables
              .where.not(id: current_user.id)
+             .order(conversation_la_plus_récente_en_tête)
              .ordered
 
     if params[:query].present?
@@ -98,7 +94,7 @@ class MessagerieController < ApplicationController
 
     @users = @users.with_attached_profile_picture
 
-    render partial: 'users_list', locals: { users: @users }
+    render partial: 'users_list', locals: { users: @users, non_lus: current_user.messages_non_lus.group(:from_id).count }
   end
 
   # Annonces d'un service, ou générales à l'organisation sans slug de service ; même page que la conversation
@@ -123,17 +119,20 @@ class MessagerieController < ApplicationController
 
   private
 
-  # Le même périmètre que la sidebar et la recherche : on ne peut ni écrire à,
-  # ni lire une conversation avec, un utilisateur hors de ses services.
+  # Renvoie les utilisateurs joignables (du même service)
   def joignables
     User.by_service(current_user.services)
   end
 
-  # Utilisateurs joignables, affichés dans la sidebar partagée (accueil + conversation)
+  def joinables_et_aibot
+    joignables.or(User.where(id: ENV["UUID_AIBOT"]))
+  end
+
+  # Utilisateurs joignables, affichés dans la sidebar des contacts de la messagerie
   def set_sidebar_users
-    @users = User
-             .by_service(current_user.services)
+    @users = joignables
              .where.not(id: current_user.id)
+             .order(conversation_la_plus_récente_en_tête)
              .ordered
              .with_attached_profile_picture
 
@@ -149,5 +148,14 @@ class MessagerieController < ApplicationController
     @cible = params[:service_slug].blank? ? current_organisation : current_organisation.services.find_by(slug: params[:service_slug])
 
     redirect_to messagerie_path if @cible.nil?
+  end
+
+  def conversation_la_plus_récente_en_tête
+    dernier_message = Message.message
+                             .where('(messages.from_id = users.id AND messages.to_id = :moi) OR (messages.from_id = :moi AND messages.to_id = users.id)',
+                                    moi: current_user.id)
+                             .select('MAX(messages.created_at)')
+
+    Arel.sql("(#{dernier_message.to_sql}) DESC NULLS LAST")
   end
 end

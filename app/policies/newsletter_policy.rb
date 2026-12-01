@@ -16,6 +16,10 @@ class NewsletterPolicy < ApplicationPolicy
   end
 
   def destroy?
-    true
+    user && (user.super_admin? || record == user.email)
+  end
+
+  def destroy_blocked?
+    user&.super_admin?
   end
 end

@@ -12,15 +12,14 @@ module ExportToXls
     end
 
     def call
-      headers = %w[Email Créé_le slug]
+      headers = %w[Email Créé_le]
 
       data = []
 
       @newsletters.each do |newsletter|
         data << [
-          newsletter.email,
-          I18n.l(newsletter.created_at),
-          newsletter.slug
+          newsletter[:email],
+          I18n.l(newsletter[:created_at])
         ]
       end
 

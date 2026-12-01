@@ -313,19 +313,36 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test 'un message reçu non lu compte comme nouveau message' do
-    Message.create!(from_user: users(:hidalgo), to_user: users(:weil), message: 'Bonjour', read_at: nil)
+    message = Message.create!(from_user: users(:hidalgo), to_user: users(:weil), message: 'Bonjour', read_at: nil)
 
-    assert users(:weil).new_messages?
+    assert_equal [message], users(:weil).messages_non_lus.to_a
   end
 
   test 'un message déjà lu ne compte pas comme nouveau message' do
     Message.create!(from_user: users(:hidalgo), to_user: users(:weil), message: 'Bonjour', read_at: Time.current)
 
-    assert_not users(:weil).new_messages?
+    assert_empty users(:weil).messages_non_lus
   end
 
+  # ==================== TESTS CRITIQUES ====================
+  # Un identifiant de service peut être celui d'un utilisateur, et un expéditeur sorti des services
+  # de l'utilisateur n'est plus joignable : ni l'annonce ni son message ne comptent.
   test "une annonce adressée à un service portant l'id de l'utilisateur ne compte pas comme nouveau message (critique)" do
-    assert_not users(:martin_technique_paris).new_messages?
+    assert_empty users(:martin_technique_paris).messages_non_lus
+  end
+
+  test "un message d'un expéditeur sans service commun ne compte pas comme nouveau message (critique)" do
+    Message.create!(from_user: users(:john_wick), to_user: users(:weil), message: 'Bonjour')
+
+    assert_empty users(:weil).messages_non_lus
+  end
+
+  # ==================== /TESTS CRITIQUES ====================
+
+  test "un message d'un expéditeur désactivé ne compte pas comme nouveau message" do
+    Message.create!(from_user: users(:agent_discarded_paris), to_user: users(:hidalgo), message: 'Bonjour')
+
+    assert_empty users(:hidalgo).messages_non_lus
   end
 
   test "l'absence du jour est trouvée sans préciser de période" do
@@ -504,6 +521,42 @@ class UserTest < ActiveSupport::TestCase
 
     assert_equal récente, agent.find_current_intervention(mère.slug)
   end
+
+  test "la recherche d'utilisateur par nom se combine avec une jointure sur les services" do
+    assert_equal [users(:hidalgo)], User.search_with_generic_name('hidalgo').joins(:services).distinct.to_a
+  end
+
+  # ==================== TESTS CRITIQUES ====================
+  # Les comptes qu'un rôle peut lire par AÏBBO : ceux dont il ouvre déjà la fiche, par ses services.
+  test 'un administrateur voit les comptes d’un service de son organisation dont il n’est pas membre (critique)' do
+    assert_includes User.visible_to(users(:administrateur_paris)), users(:agent_with_location)
+  end
+
+  test 'un administrateur ne voit aucun compte d’une autre organisation (critique)' do
+    assert_empty User.visible_to(users(:administrateur_paris)) & users(:agent_marseille, :manager_marseille, :adherent_marseille)
+  end
+
+  test 'un manager ne voit que les comptes de ses services (critique)' do
+    visibles = User.visible_to(users(:manager_marseille))
+
+    assert_equal users(:adherent_marseille, :adherent_nom_long, :adherent_marseille_avec_adresse_et_memo, :agent_marseille, :manager_marseille,
+                       :nettoyeur_marseille).sort_by(&:id),
+                 visibles.sort_by(&:id)
+  end
+
+  test 'un manager ne voit pas un compte d’un service de son organisation qu’il n’encadre pas (critique)' do
+    assert_not_includes User.visible_to(users(:manager_paris)), users(:bond)
+  end
+
+  test 'un agent ne voit que son propre compte (critique)' do
+    assert_equal [users(:bond)], User.visible_to(users(:bond)).to_a
+  end
+
+  test 'un adhérent ne voit que son propre compte (critique)' do
+    assert_equal [users(:weil)], User.visible_to(users(:weil)).to_a
+  end
+
+  # ==================== /TESTS CRITIQUES ====================
 
   private
 

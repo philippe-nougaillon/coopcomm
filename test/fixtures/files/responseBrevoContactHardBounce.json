@@ -1,0 +1,9 @@
+{
+  "listIds": [7],
+  "emailBlacklisted": true,
+  "statistics": {
+    "softBounces": [{ "campaignId": 11, "eventTime": "2026-02-10T08:00:00.000+01:00" }],
+    "hardBounces": [{ "campaignId": 12, "eventTime": "2026-03-02T09:30:00.000+01:00" }],
+    "unsubscriptions": {}
+  }
+}
