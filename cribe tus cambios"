@@ -1,0 +1,118 @@
+[1mdiff --git a/app/controllers/pages_controller.rb b/app/controllers/pages_controller.rb[m
+[1mindex 4105e498..1cb7a784 100644[m
+[1m--- a/app/controllers/pages_controller.rb[m
+[1m+++ b/app/controllers/pages_controller.rb[m
+[36m@@ -11,7 +11,7 @@[m [mclass PagesController < ApplicationController[m
+   layout :define_layout[m
+ [m
+   def define_layout[m
+[31m-    if params[:action] == 'welcome'[m
+[32m+[m[32m    if %w[welcome aide].include?(params[:action])[m
+       'welcome'[m
+     else[m
+       'application'[m
+[36m@@ -51,7 +51,9 @@[m [mclass PagesController < ApplicationController[m
+ [m
+   def mentions_legales; end[m
+ [m
+[31m-  def aide; end[m
+[32m+[m[32m  def aide[m
+[32m+[m[32m    @newsletter = Newsletter.new[m
+[32m+[m[32m  end[m
+ [m
+   def welcome[m
+     @newsletter = Newsletter.new[m
+[1mdiff --git a/app/views/pages/aide.html.erb b/app/views/pages/aide.html.erb[m
+[1mindex 2e3c6cb8..ab3c6dfc 100644[m
+[1m--- a/app/views/pages/aide.html.erb[m
+[1m+++ b/app/views/pages/aide.html.erb[m
+[36m@@ -1,3 +1,5 @@[m
+[32m+[m[32m<% content_for :title, "Aide" %>[m
+[32m+[m
+ <%[m
+   sections = [[m
+     ["demarrage", "Prise en main"],[m
+[1mdiff --git a/app/views/pages/welcome/_footer.html.erb b/app/views/pages/welcome/_footer.html.erb[m
+[1mindex 87ecb880..60d24aa8 100644[m
+[1m--- a/app/views/pages/welcome/_footer.html.erb[m
+[1m+++ b/app/views/pages/welcome/_footer.html.erb[m
+[36m@@ -6,9 +6,9 @@[m
+         { label: "E-mail",       href: "mailto:contact@coopcomm.fr" }[m
+         ] },[m
+         { title: "BESOIN D'AIDE", links: [[m
+[31m-        { label: "FAQ",   href: faq_documentation_index_path },[m
+[31m-        { label: "Blog",  href: blog_documentation_index_path },[m
+[31m-        { label: "Guide", href: guide_documentation_index_path }[m
+[32m+[m[32m        { label: "FAQ",                  href: aide_path(anchor: "faq") },[m
+[32m+[m[32m        { label: "Prise en main",        href: aide_path(anchor: "demarrage") },[m
+[32m+[m[32m        { label: "Signaler un problème", href: aide_path(anchor: "support") }[m
+         ] },[m
+         { title: "RGPD", links: [[m
+         { label: "Mentions légales",      href: mentions_legales_path },[m
+[36m@@ -38,7 +38,6 @@[m
+     <div class="flex flex-col max-w-xs">[m
+       <p class="mb-2 text-sm">[m
+         <b>S'inscrire à la Newsletter</b> pour recevoir les dernières actualités[m
+[31m-        <b>S'inscrire à la Newsletter</b> pour recevoir les dernières actualités[m
+       </p>[m
+       <%= form_with(model: @newsletter, id: "nouvelle_newsletter", method: "post",[m
+             html: { autocomplete: "off", class: "w-full flex flex-col justify-center",[m
+[1mdiff --git a/app/views/partials/_footer.html.erb b/app/views/partials/_footer.html.erb[m
+[1mdeleted file mode 100644[m
+[1mindex 9c5b7d07..00000000[m
+[1m--- a/app/views/partials/_footer.html.erb[m
+[1m+++ /dev/null[m
+[36m@@ -1,53 +0,0 @@[m
+[31m-<footer class="bg-[#E5EFF9] lg:bg-[#E5EFF9] shadow-lg px-6 py-4">[m
+[31m-  <div class="flex flex-col md:flex-row p-8 justify-between text-center items-start gap-8">[m
+[31m-    <div class="flex flex-col text-center md:text-left">[m
+[31m-      <p class="text-sm font-black mb-4">NOUS CONTACTER</p>[m
+[31m-[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]">Mail</a>[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]">Linkedin</a>[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]">www.aikku.eu</a>[m
+[31m-    </div>[m
+[31m-[m
+[31m-    <div class="flex flex-col text-center md:text-left">[m
+[31m-      <p class="text-sm font-black mb-4">BESOIN D'AIDE</p>[m
+[31m-[m
+[31m-      <%= link_to "FAQ", faq_documentation_index_path, class: "mb-2 hover:text-[#50b9df]" %>[m
+[31m-      <%= link_to "Blog", blog_documentation_index_path, class: "mb-2 hover:text-[#50b9df]" %>[m
+[31m-    </div>[m
+[31m-[m
+[31m-    <div class="flex flex-col text-center md:text-left">[m
+[31m-      <p class="text-sm font-black mb-4">CONDITIONS</p>[m
+[31m-[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]">Mentions légales</a>[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]"[m
+[31m-        >Protection des Données</a[m
+[31m-      >[m
+[31m-      <a href="#" class="mb-2 hover:text-[#50b9df]">Préférences Cookies</a>[m
+[31m-    </div>[m
+[31m-[m
+[31m-    <div class="flex flex-col max-w-xs">[m
+[31m-      <p class="mb-2 text-sm">[m
+[31m-        <b>S'inscrire à la Newsletter</b> pour recevoir les dernières[m
+[31m-        actualités[m
+[31m-      </p>[m
+[31m-[m
+[31m-      <input[m
+[31m-        type="email"[m
+[31m-        placeholder="Entrez votre adresse email"[m
+[31m-        class="border border-gray-300 rounded-md py-2 px-4 mb-2"[m
+[31m-      />[m
+[31m-[m
+[31m-      <button class="bg-black text-white rounded-md py-2 hover:bg-gray-800">[m
+[31m-        JE M'INSCRIS[m
+[31m-      </button>[m
+[31m-    </div>[m
+[31m-  </div>[m
+[31m-[m
+[31m-  <div[m
+[31m-    class="flex flex-col md:flex-row text-sm justify-between gap-4 p-8 border-t border-gray-300 text-center md:text-left"[m
+[31m-  >[m
+[31m-    <p>© <%= Date.current.year %> AÏKKU SAS. Tous droits réservés.</p>[m
+[31m-    <p>AÏKKU SAS, 5 Place de la Pyramide, 92800 PUTEAUX</p>[m
+[31m-    <p>SIREN : 934 780 735 R.C.S Nanterre</p>[m
+[31m-  </div>[m
+[31m-</footer>[m
