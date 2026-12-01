@@ -48,7 +48,6 @@ class PagesController < ApplicationController
   def mentions_legales; end
 
   def aide
-    @newsletter = Newsletter.new
   end
 
   def welcome; end
