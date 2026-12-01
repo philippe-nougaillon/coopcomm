@@ -75,7 +75,7 @@ class ExportToXlsBaseTest < ActiveSupport::TestCase
     @base.add_worksheet('Feuille').add_headers(%w[Nom])
     @base.setup_data([['Weil']])
 
-    assert_equal @base.build_file, @base.build_file
+    freeze_time { assert_equal @base.build_file, @base.build_file }
   end
 
   test 'la largeur d’une colonne est la longueur de sa plus longue cellule plus quatre' do
