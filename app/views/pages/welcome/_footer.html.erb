@@ -6,9 +6,9 @@
         { label: "E-mail",       href: "mailto:contact@coopcomm.fr" }
         ] },
         { title: "BESOIN D'AIDE", links: [
-        { label: "FAQ",   href: faq_documentation_index_path },
-        { label: "Blog",  href: blog_documentation_index_path },
-        { label: "Guide", href: guide_documentation_index_path }
+        { label: "FAQ",                  href: aide_path(anchor: "faq") },
+        { label: "Prise en main",        href: aide_path(anchor: "demarrage") },
+        { label: "Signaler un problème", href: aide_path(anchor: "support") }
         ] },
         { title: "RGPD", links: [
         { label: "Mentions légales",      href: mentions_legales_path },
@@ -37,7 +37,6 @@
 
     <div class="flex flex-col max-w-xs">
       <p class="mb-2 text-sm">
-        <b>S'inscrire à la Newsletter</b> pour recevoir les dernières actualités
         <b>S'inscrire à la Newsletter</b> pour recevoir les dernières actualités
       </p>
       <%= form_with(model: @newsletter, id: "nouvelle_newsletter", method: "post",

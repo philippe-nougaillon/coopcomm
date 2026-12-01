@@ -11,7 +11,7 @@ class PagesController < ApplicationController
   layout :define_layout
 
   def define_layout
-    if params[:action] == 'welcome'
+    if %w[welcome aide].include?(params[:action])
       'welcome'
     else
       'application'
@@ -51,7 +51,9 @@ class PagesController < ApplicationController
 
   def mentions_legales; end
 
-  def aide; end
+  def aide
+    @newsletter = Newsletter.new
+  end
 
   def welcome
     @newsletter = Newsletter.new
