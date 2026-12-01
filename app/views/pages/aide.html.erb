@@ -67,6 +67,7 @@
 
 <div class="bg-gradient-to-b from-[#eef5ff] to-white">
   <header class="max-w-7xl mx-auto px-6 pt-16 pb-10 lg:px-16 lg:pt-24">
+   
     <h1 class="text-4xl lg:text-6xl font-semibold tracking-tight text-slate-900">
       Documentation <%= coopcomm_logo %>
     </h1>
@@ -77,13 +78,19 @@
 
   <div class="max-w-7xl mx-auto px-6 pb-20 lg:px-16 lg:grid lg:grid-cols-[14rem_1fr] lg:gap-12">
 
-    <nav aria-label="Sommaire" class="mb-10 lg:mb-0">
+    <nav aria-label="Sommaire" class="mb-10 lg:mb-0" data-controller="scrollfooter">
       <ul class="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:sticky lg:top-24 lg:overflow-visible">
         <% sections.each do |id, label| %>
           <li class="shrink-0">
             <%= link_to label, "##{id}",
-                  class: "block rounded-full lg:rounded-xl px-4 py-2 text-slate-700 bg-white lg:bg-transparent border border-slate-200 lg:border-transparent hover:border-[#691E9A] hover:text-[#691E9A] lg:hover:bg-[#691E9A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
+                  data: { scrollfooter_target: "link" },
+                  class: "block rounded-full lg:rounded-xl px-4 py-2 text-slate-700 bg-white lg:bg-transparent border border-slate-200 lg:border-transparent hover:border-[#691E9A] hover:text-[#691E9A] lg:hover:bg-[#691E9A]/10 aria-[current=true]:border-[#691E9A] aria-[current=true]:text-[#691E9A] lg:aria-[current=true]:border-[#691E9A] lg:aria-[current=true]:bg-[#691E9A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
           </li>
+          
+        <% end %>
+        <%= link_to root_path,
+          class: "inline-flex items-center gap-2 mt-6 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#691E9A] hover:text-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" do %>
+          <span aria-hidden="true">←</span> Retour à l'accueil
         <% end %>
       </ul>
     </nav>
@@ -166,8 +173,8 @@
             Pour accélérer le traitement, indiquez la page concernée, ce que vous attendiez et ce qui s'est passé.
           </p>
         </div>
-      </section>
 
+      </section>
     </div>
   </div>
 </div>
