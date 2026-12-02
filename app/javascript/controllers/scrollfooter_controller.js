@@ -25,7 +25,14 @@ export default class extends Controller {
     this.linkTargets.forEach(link => {
       const active = link.hash === `#${id}`
       link.setAttribute("aria-current", active ? "true" : "false")
-      if (active) link.scrollIntoView({ block: "nearest", inline: "center" })
+
+      if (active) {
+        const container = link.closest("ul")
+        if (container && container.scrollWidth > container.clientWidth) {
+          const scrollLeft = link.offsetLeft - (container.clientWidth / 2) + (link.offsetWidth / 2)
+          container.scrollTo({ left: scrollLeft, behavior: "smooth" })
+        }
+      }
     })
   }
 }
