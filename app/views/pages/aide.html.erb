@@ -19,7 +19,7 @@
   ]
 
   roles = [
-    { title: "Adhérent", text: "Crée ou suit les interventions de son périmètre, puis peut valider ou refuser une intervention terminée." },
+    { title: "Adhérent", text: "Crée et (ou) suit les interventions de son périmètre, valide ou refuse une intervention terminée. Signe les cotations." },
     { title: "Agent", text: "Consulte les interventions qui lui sont attribuées, renseigne leur réalisation et peut effectuer le pointage lorsqu'il est activé." },
     { title: "Manager", text: "Organise les interventions et les ressources de ses services, suit leur activité et peut archiver les interventions traitées." },
     { title: "Administrateur", text: "Dispose des fonctions d'administration et de suivi dans le périmètre auquel son compte est rattaché." }
@@ -27,40 +27,40 @@
 
   guides = [
     { title: "Créer et suivre une intervention",
-      text: "Une intervention passe par les états « Nouveau », « Terminé », « Validé », « Refusé » et « Archivé ». Les actions disponibles dépendent du rôle.",
+      text: "Une intervention passe par les états « Nouveau », « Terminé », « Validé », et « Refusé ». Les actions disponibles dépendent du rôle.",
       steps: ["Selon votre rôle, créez l'intervention ou consultez celle qui vous concerne.", "L'agent renseigne la réalisation et termine l'intervention.", "L'adhérent peut ensuite la valider ou la refuser ; un manager ou un administrateur peut l'archiver."] },
     { title: "Utiliser le pointage par QR code",
       text: "Un manager ou un administrateur peut créer un modèle de pointage récurrent et en imprimer le QR code. L'agent le scanne pour ouvrir le pointage et renseigner l'intervention réalisée.",
-      steps: ["Créez un modèle de pointage récurrent si vous disposez des droits nécessaires.", "Téléchargez ou imprimez son QR code et placez-le à l'endroit prévu.", "L'agent scanne le code avec son téléphone, puis renseigne le pointage."] },
+      steps: ["Créez un modèle de pointage récurrent si vous disposez des droits nécessaires.", "Téléchargez ou imprimez son QR code et placez-le à l'endroit prévu.", "L'agent scanne le code avec son téléphone, le pointage est renseigné automatiquement."] },
     { title: "Réserver ou signaler un problème de matériel",
       text: "L'inventaire et le calendrier permettent de consulter le matériel partagé et ses disponibilités.",
       steps: [ "Choisissez le matériel et la date souhaitée pour vérifier sa disponibilité.", "Réservez-le pour cette date si l'action est proposée.", "Si un équipement est en panne, un manager ou un administrateur peut signaler la panne, puis indiquer sa fin une fois l'équipement réparé." ] },
     { title: "Échanger avec la messagerie",
-      text: "La messagerie permet d'échanger avec les personnes joignables dans un périmètre de services commun. Les contacts proposés et les conversations accessibles dépendent de vos droits.",
-      steps: ["Ouvrez la messagerie.", "Choisissez un contact proposé dans votre périmètre.", "Consultez la conversation ou envoyez un message."] },
+      text: "La messagerie permet d'échanger avec les personnes dans un périmètre/service commun. Les contacts proposés et les conversations accessibles dépendent de vos droits.",
+      steps: ["Ouvrez la messagerie.", "Choisissez un contact ou une conversation groupée (annonce).", "Consultez la conversation ou envoyez un message."] },
     { title: "Comprendre les notifications",
-      text: "Certaines actions déclenchent des notifications par e-mail ou WhatsApp. Elles ne sont pas envoyées à toutes les personnes pour chaque changement d'état.", steps: [] },
+      text: "Certaines actions déclenchent des notifications par e-mail. Elles ne sont pas envoyées à toutes les personnes pour chaque changement d'état.", steps: [] },
     { title: "Consulter les tableaux de bord",
-      text: "Les tableaux de bord présentent des indicateurs d'activité, comme le nombre d'interventions, le temps réalisé et les agents actifs. Les indicateurs affichés dépendent du rôle et du périmètre de services.", steps: [] },
+      text: "Les tableaux de bord présentent des indicateurs d'activité, comme le nombre d'interventions, le temps réalisé et les agents actifs. Les indicateurs affichés dépendent du rôle et des services rattachés.", steps: [] },
     { title: "Suivre les devis, commandes et factures",
       text: "CoopComm propose aussi des espaces de suivi administratif. Les documents et actions accessibles dépendent de votre rôle et de vos autorisations.", steps: [] },
-    { title: "Utiliser l'assistant de planification",
-      text: "À partir d'au moins dix interventions datées de l'organisation, l'assistant peut proposer des idées de tâches à partir des descriptions et des dates. Il s'agit de suggestions à relire, pas d'une prévision ni d'une création automatique.", steps: [] }
+    { title: "Utiliser l'assistant IA dans la messagerie",
+      text: "Sélectionnez aïbbo pour commencer une conversation avec votre assistant. Il permet de requêter, d'analyser et de synthétiser votre base de données pour que vous n'ayez pas à chercher par vous-même.", steps: [] }
   ]
 
   faq = [
     { q: "J'ai oublié mon mot de passe. Que faire ?",
       a: "Utilisez le lien « Mot de passe oublié » sur la page de connexion. Si vous ne recevez pas l'e-mail, vérifiez vos courriers indésirables, puis contactez le support." },
     { q: "Qui peut voir mes données ?",
-      a: "L'accès dépend de votre rôle, de vos services et de votre lien avec les interventions. Un agent consulte les interventions qui lui sont attribuées ; les adhérents, managers et administrateurs voient les informations permises dans leur périmètre." },
+      a: "L'accès dépend de votre rôle, de vos services et de votre lien avec les interventions. Un agent consulte les interventions qui lui sont attribuées ; les adhérents, managers voient les informations permises dans leur périmètre. Le rôle administrateur peuvent voir toutes les interventions de tous les services s'il se l'attribut. Il ne peut pas voir les messages privés." },
     { q: "Puis-je utiliser CoopComm sur mobile ?",
       a: "Oui, l'interface s'adapte aux téléphones, notamment pour consulter les interventions et scanner un QR code de pointage." },
     { q: "Comment demander une nouvelle fonctionnalité ?",
       a: "Écrivez à support@coopcomm.fr en décrivant le besoin rencontré. Le code source est publié sur GitHub." },
     { q: "Où sont hébergées mes données ?",
       a: "CoopComm est développé, hébergé et maintenu en France." },
-    { q: "Les suggestions de l'assistant sont-elles automatiques ?",
-      a: "Non. L'assistant propose des idées à partir des interventions disponibles ; elles restent à examiner et ne créent pas automatiquement de nouvelles interventions." }
+    { q: "À quelles données a accès aïbbo ?",
+      a: "aïbbo n'a accès qu'aux données renseignés dans votre organisation seulement. Il vous aide à synthétiser les données qui se trouvent dans le tableau de bord." }
   ]
 
   inline_link_class = "font-semibold text-[#691E9A] underline underline-offset-4 hover:text-[#db2767]"
