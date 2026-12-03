@@ -7,29 +7,29 @@
     ["demarrage", "Prise en main"],
     ["roles", "Rôles et accès"],
     ["guides", "Guides par fonctionnalité"],
-    ["faq", "Questions fréquentes"],
     ["donnees", "Données et RGPD"],
+    ["faq", "Questions fréquentes"],
     ["support", "Signaler un problème"]
   ]
 
   etapes = [
     { title: "Repérez votre rôle et votre périmètre", text: "Les pages et les actions disponibles dépendent de votre rôle et des services auxquels votre compte est rattaché." },
-    { title: "Choisissez le bon espace", text: "Selon vos droits, CoopComm vous donne accès au suivi des interventions, au matériel partagé, à la messagerie ou aux indicateurs." },
-    { title: "Suivez une intervention", text: "Une intervention passe généralement de « Nouveau » à « Terminé », puis est validée ou refusée avant son archivage." },
+    { title: "Accédez aux fonctions adaptées à votre mission", text: "CoopComm affiche les outils correspondant à votre rôle : interventions et pointages pour les agents, suivi des demandes pour les adhérents, organisation des services pour les managers et pilotage pour les administrateurs." },    
+    { title: "Suivez une intervention", text: "Une intervention passe généralement de « Nouveau » à « Terminé », puis est validée ou refusée par l'adhérent concerné." },
     { title: "Consultez le guide adapté", text: "Les rubriques ci-dessous expliquent les fonctions courantes. Pour accéder aux espaces privés, utilisez le compte fourni par votre organisation." }
   ]
 
   roles = [
     { title: "Adhérent", text: "Crée et (ou) suit les interventions de son périmètre, valide ou refuse une intervention terminée. Signe les cotations." },
     { title: "Agent", text: "Consulte les interventions qui lui sont attribuées, renseigne leur réalisation et peut effectuer le pointage lorsqu'il est activé." },
-    { title: "Manager", text: "Organise les interventions et les ressources de ses services, suit leur activité et peut archiver les interventions traitées." },
+    { title: "Manager", text: "Organise les interventions et les ressources de ses services, suit leur activité." },
     { title: "Administrateur", text: "Dispose des fonctions d'administration et de suivi dans le périmètre auquel son compte est rattaché." }
   ]
 
   guides = [
     { title: "Créer et suivre une intervention",
       text: "Une intervention passe par les états « Nouveau », « Terminé », « Validé », et « Refusé ». Les actions disponibles dépendent du rôle.",
-      steps: ["Selon votre rôle, créez l'intervention ou consultez celle qui vous concerne.", "L'agent renseigne la réalisation et termine l'intervention.", "L'adhérent peut ensuite la valider ou la refuser ; un manager ou un administrateur peut l'archiver."] },
+      steps: ["Selon votre rôle, créez l'intervention ou consultez celle qui vous concerne.", "L'agent renseigne la réalisation et termine l'intervention.", "L'adhérent peut ensuite la valider ou la refuser "] },
     { title: "Utiliser le pointage par QR code",
       text: "Un manager ou un administrateur peut créer un modèle de pointage récurrent et en imprimer le QR code. L'agent le scanne pour ouvrir le pointage et renseigner l'intervention réalisée.",
       steps: ["Créez un modèle de pointage récurrent si vous disposez des droits nécessaires.", "Téléchargez ou imprimez son QR code et placez-le à l'endroit prévu.", "L'agent scanne le code avec son téléphone, le pointage est renseigné automatiquement."] },
@@ -89,7 +89,6 @@
                   data: { scrollfooter_target: "link" },
                   class: "block rounded-full lg:rounded-xl px-4 py-2 text-slate-700 bg-white lg:bg-transparent border border-slate-200 lg:border-transparent hover:border-[#691E9A] hover:text-[#691E9A] lg:hover:bg-[#691E9A]/10 aria-[current=true]:border-[#691E9A] aria-[current=true]:text-[#691E9A] lg:aria-[current=true]:border-[#691E9A] lg:aria-[current=true]:bg-[#691E9A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
           </li>
-          
         <% end %>
         <%= link_to root_path,
           class: "inline-flex items-center gap-2 mt-6 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#691E9A] hover:text-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" do %>
@@ -139,15 +138,6 @@
         </div>
       </section>
 
-      <section id="faq" class="scroll-mt-24">
-        <h2 class="text-3xl font-semibold tracking-tight">Questions fréquentes</h2>
-        <div class="mt-8 space-y-3">
-          <% faq.each do |item| %>
-            <%= render "partials/accordion_item", title: item[:q], body: item[:a] %>
-          <% end %>
-        </div>
-      </section>
-
       <section id="donnees" class="scroll-mt-24">
         <h2 class="text-3xl font-semibold tracking-tight">Données et RGPD</h2>
         <div class="mt-6 rounded-3xl bg-[#F4EFE6] p-6 lg:p-8 text-slate-800 leading-relaxed space-y-3">
@@ -162,6 +152,17 @@
           </p>
         </div>
       </section>
+
+      <section id="faq" class="scroll-mt-24">
+        <h2 class="text-3xl font-semibold tracking-tight">Questions fréquentes</h2>
+        <div class="mt-8 space-y-3">
+          <% faq.each do |item| %>
+            <%= render "partials/accordion_item", title: item[:q], body: item[:a] %>
+          <% end %>
+        </div>
+      </section>
+
+      
 
       <section id="support" class="scroll-mt-24">
         <h2 class="text-3xl font-semibold tracking-tight">Comment obtenir de l'aide ou signaler un problème ?</h2>

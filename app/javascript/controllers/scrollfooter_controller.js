@@ -4,35 +4,27 @@ export default class extends Controller {
   static targets = ["link"]
 
   connect() {
-    this.sections = this.linkTargets
-      .map(link => document.getElementById(link.hash.slice(1)))
-      .filter(Boolean)
-
-    this.observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) this.activate(entry.target.id)
-      })
-    }, { rootMargin: "-20% 0px -60% 0px" })
-
-    this.sections.forEach(section => this.observer.observe(section))
+    this.update = this.update.bind(this)
+    addEventListener("scroll", this.update, { passive: true })
+    this.update()
   }
 
   disconnect() {
-    this.observer?.disconnect()
+    removeEventListener("scroll", this.update)
   }
 
-  activate(id) {
-    this.linkTargets.forEach(link => {
-      const active = link.hash === `#${id}`
-      link.setAttribute("aria-current", active ? "true" : "false")
+  update() {
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
+    const current = atBottom
+      ? this.linkTargets.at(-1)
+      : this.linkTargets.findLast(l => document.querySelector(l.hash)?.getBoundingClientRect().top <= innerHeight * 0.3) ?? this.linkTargets[0]
 
-      if (active) {
-        const container = link.closest("ul")
-        if (container && container.scrollWidth > container.clientWidth) {
-          const scrollLeft = link.offsetLeft - (container.clientWidth / 2) + (link.offsetWidth / 2)
-          container.scrollTo({ left: scrollLeft, behavior: "smooth" })
-        }
-      }
-    })
+    if (current === this.current) return
+    this.current = current
+
+    this.linkTargets.forEach(l => l.setAttribute("aria-current", l === current))
+
+    const ul = current.closest("ul")
+    ul?.scrollTo({ left: current.offsetLeft - (ul.clientWidth - current.offsetWidth) / 2, behavior: "smooth" })
   }
 }
