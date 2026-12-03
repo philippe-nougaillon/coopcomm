@@ -27,18 +27,6 @@
           </li>
         <% end %>
       </ul>
-
-      <div class="flex justify-center">
-        <%= link_to "https://comptoir-du-libre.org/fr/softwares/800", target: "_blank", rel: "noopener noreferrer",
-            class: "group inline-flex items-center gap-3 bg-white/80 hover:bg-white backdrop-blur-xs border border-slate-200/80 shadow-xs rounded-full px-4 py-1.5 text-xs font-medium text-slate-600 transition-all hover:shadow-sm hover:border-[#691E9A]/30" do %>
-          <span class="whitespace-nowrap hover:underline decoration-slate-300 hover:underline-offset-4 group-hover:decoration-[#691E9A]">
-            Répertorié au Comptoir du Libre
-          </span>
-          <span class="w-16 inline-flex items-center [&>svg]:w-full [&>svg]:h-auto">
-            <%= embedded_svg "adullact.svg", title: "Logo ADULLACT" %>
-          </span>
-        <% end %>
-      </div>
     </section>
 
     <p class="text-lg lg:text-2xl text-justify text-slate-600 m-4 leading-relaxed">
@@ -55,10 +43,22 @@
                   transition-all duration-200
                   hover:bg-[#db2767]/10 hover:border-[#db2767] hover:text-[#db2767] hover:-translate-y-0.5" %>
     </div>
-  
   </div>
 
   <div class="flex-1 w-full pt-10 xl:pt-0 max-w-4xl mx-auto">
     <%= image_tag "ecrans.avif", class: "w-full h-auto", alt: "Plateforme CoopComm" %>
+    
+    <div class="flex justify-end mt-4">
+      <%= link_to "https://comptoir-du-libre.org/fr/softwares/800", target: "_blank", rel: "noopener noreferrer",
+          class: "group inline-flex items-center gap-3 bg-white/80 hover:bg-white backdrop-blur-xs border border-slate-200/80 shadow-xs rounded-full px-4 py-1.5 text-xs font-medium text-slate-600 transition-all hover:shadow-sm hover:border-[#691E9A]/30" do %>
+        <span class="whitespace-nowrap hover:underline decoration-slate-300 hover:underline-offset-4 group-hover:decoration-[#691E9A]">
+          Répertorié au Comptoir du Libre
+        </span>
+        <span class="w-16 inline-flex items-center [&>svg]:w-full [&>svg]:h-auto">
+          <%= embedded_svg "adullact.svg", title: "Logo ADULLACT" %>
+        </span>
+      <% end %>
+    </div>
   </div>
+
 </section>
