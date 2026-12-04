@@ -38,13 +38,13 @@ class ConventionsController < ApplicationController
       )
     end
 
-    @pagy, @conventions = pagy(trier(@conventions), items: 10)
+    @pagy, @conventions = pagy(trier(@conventions), limit: 10)
   end
 
   # GET /conventions/1
   def show
     @audits = trier(@convention.audits.includes(:user))
-    @pagy, @audits = pagy(@audits, items: 10)
+    @pagy, @audits = pagy(@audits, limit: 10)
   end
 
   # GET /conventions/new
@@ -146,7 +146,7 @@ class ConventionsController < ApplicationController
     @analyses = @analyses.where(created_at: du.beginning_of_day..) if du
     @analyses = @analyses.where(created_at: ..au.end_of_day) if au
 
-    @pagy, @analyses = pagy(trier(@analyses, defaut: 'conventions.updated_at', sens: :desc), items: 10)
+    @pagy, @analyses = pagy(trier(@analyses, defaut: 'conventions.updated_at', sens: :desc), limit: 10)
   end
 
   # POST /conventions/analyses

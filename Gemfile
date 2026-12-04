@@ -111,7 +111,7 @@ gem 'mission_control-jobs', '~> 0.2.1'
 
 gem 'dry-events', '~> 1.0'
 
-gem 'pagy', '~> 8.3'
+gem 'pagy', '~> 43.8'
 
 gem 'aws-sdk-s3', require: false
 gem 'csv', '~> 3.3'

@@ -34,16 +34,16 @@ class FacturesController < ApplicationController
 
     @factures = @factures.where(adherent_id: params[:adherent_id]) if params[:adherent_id].present?
 
-    @pagy, @factures = pagy(trier(@factures), items: 10)
+    @pagy, @factures = pagy(trier(@factures), limit: 10)
   end
 
   # GET /factures/1 or /factures/1.json
   def show
     @audits = trier(@facture.own_and_associated_audits.includes(:user))
-    @pagy, @audits = pagy(@audits, items: 10)
+    @pagy, @audits = pagy(@audits, limit: 10)
 
     @prestations = @facture.facture_lignes.includes(:prestation)
-    @pagy_prestations, @prestations = pagy(@prestations, items: 10)
+    @pagy_prestations, @prestations = pagy(@prestations, limit: 10)
 
   end
 

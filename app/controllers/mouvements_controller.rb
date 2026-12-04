@@ -28,7 +28,7 @@ class MouvementsController < ApplicationController
     @mouvements = @mouvements.includes(:tool, :user)
 
     @mouvements = trier(@mouvements)
-    @pagy, @mouvements = pagy(@mouvements, items: 10)
+    @pagy, @mouvements = pagy(@mouvements, limit: 10)
   end
 
   # GET /mouvements/1 or /mouvements/1.json

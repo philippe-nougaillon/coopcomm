@@ -58,7 +58,7 @@ class AdherentCrmController < ApplicationController
     service_ids = base.reorder(nil).distinct.pluck(:service_id)
     @services = Service.where(id: service_ids).ordered
 
-    @pagy, @cotations = pagy(trier(@cotations), items: 10)
+    @pagy, @cotations = pagy(trier(@cotations), limit: 10)
 
     # Dernier mail_log par cotation, en une seule requête (DISTINCT ON, Postgres)
     # pour éviter un N+1 dans l'index.
@@ -79,7 +79,7 @@ class AdherentCrmController < ApplicationController
     service_ids = base.reorder(nil).distinct.pluck(:service_id)
     @services = Service.where(id: service_ids).ordered
 
-    @pagy, @commandes = pagy(trier(@commandes), items: 10)
+    @pagy, @commandes = pagy(trier(@commandes), limit: 10)
   end
 
   def prepare_variables_of_facture_for_view
@@ -92,7 +92,7 @@ class AdherentCrmController < ApplicationController
     service_ids = base.reorder(nil).distinct.pluck(:service_id)
     @services = Service.where(id: service_ids).ordered
 
-    @pagy, @factures = pagy(trier(@factures), items: 10)
+    @pagy, @factures = pagy(trier(@factures), limit: 10)
   end
 
   def is_user_authorized

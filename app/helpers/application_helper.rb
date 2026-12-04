@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
-  include Pagy::Frontend
-
   # Vrai lorsque l'application tourne sur l'instance de démonstration.
   # Piloté par la variable d'environnement APP_INSTANCE (= "demo" sur le serveur de démo).
   # Utilisé pour le badge « DÉMO » dans les navbars et le préfixe [DÉMO] du titre dans les layouts.

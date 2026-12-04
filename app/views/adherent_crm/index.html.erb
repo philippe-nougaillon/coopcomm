@@ -88,8 +88,8 @@
           </div>
           <% if @pagy&.pages.to_i > 1 %>
             <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full">
-              <%= pagy_nav(@pagy).html_safe %>
-              <div class="text-slate-500 text-center text-sm w-full"><%= pagy_info(@pagy, item_name: "cotations").html_safe %></div>
+              <%= @pagy.series_nav.html_safe %>
+              <div class="text-slate-500 text-center text-sm w-full"><%= @pagy.info_tag(item_name: "cotations").html_safe %></div>
             </div>
           <% end %>
         </div>
@@ -126,8 +126,8 @@
           </div>
           <% if @pagy&.pages.to_i > 1 %>
             <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full">
-              <%= pagy_nav(@pagy).html_safe %>
-              <div class="text-slate-500 text-center text-sm w-full"><%= pagy_info(@pagy, item_name: "commandes").html_safe %></div>
+              <%= @pagy.series_nav.html_safe %>
+              <div class="text-slate-500 text-center text-sm w-full"><%= @pagy.info_tag(item_name: "commandes").html_safe %></div>
             </div>
           <% end %>
         </div>
@@ -164,8 +164,8 @@
           </div>
           <% if @pagy&.pages.to_i > 1 %>
             <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full">
-              <%= pagy_nav(@pagy).html_safe %>
-              <div class="text-slate-500 text-center text-sm w-full"><%= pagy_info(@pagy, item_name: "factures").html_safe %></div>
+              <%= @pagy.series_nav.html_safe %>
+              <div class="text-slate-500 text-center text-sm w-full"><%= @pagy.info_tag(item_name: "factures").html_safe %></div>
             </div>
           <% end %>
         </div>

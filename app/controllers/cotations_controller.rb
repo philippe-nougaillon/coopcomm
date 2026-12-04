@@ -36,7 +36,7 @@ class CotationsController < ApplicationController
 
     @cotations = @cotations.where(adherent_id: params[:adherent_id]) if params[:adherent_id].present?
 
-    @pagy, @cotations = pagy(trier(@cotations), items: 10)
+    @pagy, @cotations = pagy(trier(@cotations), limit: 10)
 
     # Dernier mail_log par cotation, en une seule requête (DISTINCT ON, Postgres)
     # pour éviter un N+1 dans l'index.
@@ -52,13 +52,13 @@ class CotationsController < ApplicationController
 
   def show
     @audits = trier(@cotation.own_and_associated_audits.includes(:user))
-    @pagy, @audits = pagy(@audits, items: 10)
+    @pagy, @audits = pagy(@audits, limit: 10)
 
     @prestations = @cotation.cotation_lignes.includes(:prestation)
-    @pagy_prestations, @prestations = pagy(@prestations, items: 10)
+    @pagy_prestations, @prestations = pagy(@prestations, limit: 10)
 
     @mail_logs = trier(@cotation.mail_logs)
-    @pagy_envois, @mail_logs = pagy(@mail_logs, items: 10)
+    @pagy_envois, @mail_logs = pagy(@mail_logs, limit: 10)
   end
 
   # GET /cotations/new
