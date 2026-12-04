@@ -1,26 +1,23 @@
-<% page_title!("Besoin d'aide") %>   
-<% content_for :title %>
-
+<% page_title!("Documentation") %>
 
 <%
   sections = [
     ["demarrage", "Prise en main"],
     ["roles", "Rôles et accès"],
     ["guides", "Guides par fonctionnalité"],
-    ["donnees", "Données et RGPD"],
     ["faq", "Questions fréquentes"],
     ["support", "Signaler un problème"]
   ]
 
   etapes = [
     { title: "Repérez votre rôle et votre périmètre", text: "Les pages et les actions disponibles dépendent de votre rôle et des services auxquels votre compte est rattaché." },
-    { title: "Accédez aux fonctions adaptées à votre mission", text: "CoopComm affiche les outils correspondant à votre rôle : interventions et pointages pour les agents, suivi des demandes pour les adhérents, organisation des services pour les managers et pilotage pour les administrateurs." },    
+    { title: "Accédez aux fonctions adaptées à votre mission", text: "CoopComm affiche les outils correspondant à votre rôle : interventions et pointages pour les agents, suivi des demandes pour les adhérents, organisation des services pour les managers et pilotage pour les administrateurs." },
     { title: "Suivez une intervention", text: "Une intervention passe généralement de « Nouveau » à « Terminé », puis est validée ou refusée par l'adhérent concerné." },
     { title: "Consultez le guide adapté", text: "Les rubriques ci-dessous expliquent les fonctions courantes. Pour accéder aux espaces privés, utilisez le compte fourni par votre organisation." }
   ]
 
   roles = [
-    { title: "Adhérent", text: "Crée et (ou) suit les interventions de son périmètre, valide ou refuse une intervention terminée. Signe les cotations." },
+    { title: "Adhérent", text: "Crée et/ou suit les interventions de son périmètre, valide ou refuse une intervention terminée. Signe les cotations." },
     { title: "Agent", text: "Consulte les interventions qui lui sont attribuées, renseigne leur réalisation et peut effectuer le pointage lorsqu'il est activé." },
     { title: "Manager", text: "Organise les interventions et les ressources de ses services, suit leur activité." },
     { title: "Administrateur", text: "Dispose des fonctions d'administration et de suivi dans le périmètre auquel son compte est rattaché." }
@@ -28,17 +25,17 @@
 
   guides = [
     { title: "Créer et suivre une intervention",
-      text: "Une intervention passe par les états « Nouveau », « Terminé », « Validé », et « Refusé ». Les actions disponibles dépendent du rôle.",
-      steps: ["Selon votre rôle, créez l'intervention ou consultez celle qui vous concerne.", "L'agent renseigne la réalisation et termine l'intervention.", "L'adhérent peut ensuite la valider ou la refuser "] },
+      text: "Une intervention passe par les états « Nouveau », « Terminé », « Validé » et « Refusé ». Les actions disponibles dépendent du rôle.",
+      steps: ["Selon votre rôle, créez l'intervention ou consultez celle qui vous concerne.", "L'agent renseigne la réalisation et termine l'intervention.", "L'adhérent peut ensuite la valider ou la refuser."] },
     { title: "Utiliser le pointage par QR code",
       text: "Un manager ou un administrateur peut créer un modèle de pointage récurrent et en imprimer le QR code. L'agent le scanne pour ouvrir le pointage et renseigner l'intervention réalisée.",
       steps: ["Créez un modèle de pointage récurrent si vous disposez des droits nécessaires.", "Téléchargez ou imprimez son QR code et placez-le à l'endroit prévu.", "L'agent scanne le code avec son téléphone, le pointage est renseigné automatiquement."] },
     { title: "Réserver ou signaler un problème de matériel",
       text: "L'inventaire et le calendrier permettent de consulter le matériel partagé et ses disponibilités.",
-      steps: [ "Choisissez le matériel et la date souhaitée pour vérifier sa disponibilité.", "Réservez-le pour cette date si l'action est proposée.", "Si un équipement est en panne, un manager ou un administrateur peut signaler la panne, puis indiquer sa fin une fois l'équipement réparé." ] },
+      steps: ["Choisissez le matériel et la date souhaitée pour vérifier sa disponibilité.", "Réservez-le pour cette date si l'action est proposée.", "Si un équipement est en panne, un manager ou un administrateur peut signaler la panne, puis indiquer sa fin une fois l'équipement réparé."] },
     { title: "Échanger avec la messagerie",
-      text: "La messagerie permet d'échanger avec les personnes dans un périmètre/service commun. Les contacts proposés et les conversations accessibles dépendent de vos droits.",
-      steps: ["Ouvrez la messagerie.", "Choisissez un contact ou une conversation groupée (annonce).", "Consultez la conversation ou envoyez un message."] },
+      text: "La messagerie permet d'échanger avec les personnes d'un même périmètre ou service. Les contacts proposés et les conversations accessibles dépendent de vos droits.",
+      steps: ["Ouvrez la messagerie.", "Choisissez un contact ou une annonce (conversation groupée).", "Consultez la conversation ou envoyez un message."] },
     { title: "Comprendre les notifications",
       text: "Certaines actions déclenchent des notifications par e-mail. Elles ne sont pas envoyées à toutes les personnes pour chaque changement d'état.", steps: [] },
     { title: "Consulter les tableaux de bord",
@@ -46,43 +43,40 @@
     { title: "Suivre les devis, commandes et factures",
       text: "CoopComm propose aussi des espaces de suivi administratif. Les documents et actions accessibles dépendent de votre rôle et de vos autorisations.", steps: [] },
     { title: "Utiliser l'assistant IA dans la messagerie",
-      text: "Sélectionnez aïbbo pour commencer une conversation avec votre assistant. Il permet de requêter, d'analyser et de synthétiser votre base de données pour que vous n'ayez pas à chercher par vous-même.", steps: [] }
+      text: "Sélectionnez aïbbo pour commencer une conversation avec votre assistant. Il permet d'interroger, d'analyser et de synthétiser vos données, pour que vous n'ayez pas à chercher par vous-même.", steps: [] }
   ]
 
   faq = [
     { q: "J'ai oublié mon mot de passe. Que faire ?",
       a: "Utilisez le lien « Mot de passe oublié » sur la page de connexion. Si vous ne recevez pas l'e-mail, vérifiez vos courriers indésirables, puis contactez le support." },
     { q: "Qui peut voir mes données ?",
-      a: "L'accès dépend de votre rôle, de vos services et de votre lien avec les interventions. Un agent consulte les interventions qui lui sont attribuées ; les adhérents, managers voient les informations permises dans leur périmètre. Le rôle administrateur peuvent voir toutes les interventions de tous les services s'il se l'attribut. Il ne peut pas voir les messages privés." },
+      a: "L'accès dépend de votre rôle, de vos services et de votre lien avec les interventions. Un agent consulte les interventions qui lui sont attribuées ; les adhérents et les managers voient les informations permises dans leur périmètre. Un administrateur peut voir toutes les interventions de tous les services s'il s'attribue ce rôle. Il ne peut pas voir les messages privés." },
     { q: "Puis-je utiliser CoopComm sur mobile ?",
       a: "Oui, l'interface s'adapte aux téléphones, notamment pour consulter les interventions et scanner un QR code de pointage." },
     { q: "Comment demander une nouvelle fonctionnalité ?",
-      a: "Écrivez à support@coopcomm.fr en décrivant le besoin rencontré. Le code source est publié sur GitHub." },
+      a: "Écrivez à support@coopcomm.fr en décrivant le besoin rencontré." },
     { q: "Où sont hébergées mes données ?",
       a: "CoopComm est développé, hébergé et maintenu en France." },
-    { q: "À quelles données a accès aïbbo ?",
-      a: "aïbbo n'a accès qu'aux données renseignés dans votre organisation seulement. Il vous aide à synthétiser les données qui se trouvent dans le tableau de bord." }
+    { q: "À quelles données aïbbo a-t-il accès ?",
+      a: "aïbbo n'a accès qu'aux données renseignées dans votre organisation. Il vous aide à synthétiser les données présentes dans le tableau de bord." }
   ]
-
-  inline_link_class = "font-semibold text-[#691E9A] underline underline-offset-4 hover:text-[#db2767]"
 %>
 
 <div class="bg-gradient-to-b from-[#eef5ff] to-white">
   <header class="max-w-7xl mx-auto px-6 pt-16 pb-10 lg:px-16 lg:pt-24">
-   
     <h1 class="text-4xl lg:text-6xl font-semibold tracking-tight text-slate-900">
       Documentation <%= coopcomm_logo %>
     </h1>
     <p class="mt-4 text-xl text-slate-600">
-      Des repères simples pour comprendre les profils, les interventions et les fonctions de CoopComm. 
-      <br>Cette aide reste consultable sans connexion.
+      Des repères simples pour comprendre les profils, les interventions et les fonctions de CoopComm.
+      <br>Accessible sans vous connecter à votre compte.
     </p>
   </header>
 
   <div class="max-w-7xl mx-auto px-6 pb-20 lg:px-16 lg:grid lg:grid-cols-[14rem_1fr] lg:gap-12">
 
-    <nav aria-label="Sommaire" class="mb-10 lg:mb-0" data-controller="scrollfooter">
-      <ul class="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:sticky lg:top-24 lg:overflow-visible">
+    <nav aria-label="Sommaire" class="mb-10 lg:mb-0 lg:sticky lg:top-24 lg:self-start" data-controller="scrollfooter">
+      <ul class="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible">
         <% sections.each do |id, label| %>
           <li class="shrink-0">
             <%= link_to label, "##{id}",
@@ -90,11 +84,12 @@
                   class: "block rounded-full lg:rounded-xl px-4 py-2 text-slate-700 bg-white lg:bg-transparent border border-slate-200 lg:border-transparent hover:border-[#691E9A] hover:text-[#691E9A] lg:hover:bg-[#691E9A]/10 aria-[current=true]:border-[#691E9A] aria-[current=true]:text-[#691E9A] lg:aria-[current=true]:border-[#691E9A] lg:aria-[current=true]:bg-[#691E9A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
           </li>
         <% end %>
-        <%= link_to root_path,
-          class: "inline-flex items-center gap-2 mt-6 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#691E9A] hover:text-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" do %>
-          <span aria-hidden="true">←</span> Retour à l'accueil
-        <% end %>
       </ul>
+
+      <%= link_to root_path,
+            class: "hidden lg:inline-flex items-center gap-2 mt-6 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#691E9A] hover:text-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" do %>
+        <span aria-hidden="true">←</span> Retour à l'accueil
+      <% end %>
     </nav>
 
     <div class="min-w-0 space-y-20">
@@ -138,21 +133,6 @@
         </div>
       </section>
 
-      <section id="donnees" class="scroll-mt-24">
-        <h2 class="text-3xl font-semibold tracking-tight">Données et RGPD</h2>
-        <div class="mt-6 rounded-3xl bg-[#F4EFE6] p-6 lg:p-8 text-slate-800 leading-relaxed space-y-3">
-          <p>CoopComm est conforme au RGPD. La solution est développée, hébergée et maintenue en France.</p>
-          <p>
-            Le code source est ouvert et publié en toute transparence sur GitHub.
-            <%= link_to "Consulter le dépôt", "https://github.com/philippe-nougaillon/coopcomm", class: inline_link_class %>.
-          </p>
-          <p>
-            Pour exercer vos droits d'accès, de rectification ou de suppression, écrivez à
-            <%= link_to "support@coopcomm.fr", "mailto:support@coopcomm.fr", class: inline_link_class %>.
-          </p>
-        </div>
-      </section>
-
       <section id="faq" class="scroll-mt-24">
         <h2 class="text-3xl font-semibold tracking-tight">Questions fréquentes</h2>
         <div class="mt-8 space-y-3">
@@ -162,23 +142,23 @@
         </div>
       </section>
 
-      
-
       <section id="support" class="scroll-mt-24">
-        <h2 class="text-3xl font-semibold tracking-tight">Comment obtenir de l'aide ou signaler un problème ?</h2>
+        <h2 class="text-3xl font-semibold tracking-tight">Signaler un problème</h2>
         <div class="mt-6 rounded-3xl bg-white border-2 border-[#db2767]/30 p-6 lg:p-8">
           <h3 class="text-xl font-semibold">Support technique</h3>
           <p class="mt-2 text-slate-700 leading-relaxed">
-            Pour poser une question, signaler un problème ou partager une amélioration, envoyez un e-mail à :
+            Pour poser une question, signaler un problème ou proposer une amélioration, envoyez un e-mail à :
           </p>
-          <%= link_to "support@coopcomm.fr", "mailto:support@coopcomm.fr",
+          <%= mail_to "support@coopcomm.fr", "support@coopcomm.fr",
+                subject: "[CoopComm] Signalement",
+                body: "Page concernée : \nCe que j'attendais : \nCe qui s'est passé : \n",
                 class: "mt-5 inline-block rounded-full bg-[#db2767] px-8 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:bg-[#a8174f] hover:shadow-xl hover:-translate-y-0.5" %>
           <p class="mt-5 text-slate-600">
             Pour accélérer le traitement, indiquez la page concernée, ce que vous attendiez et ce qui s'est passé.
-          </p>
+          Nous répondons généralement sous 48 h ouvrées.</p>
         </div>
-
       </section>
+      <p class="mt-16 text-sm text-slate-400">Dernière mise à jour : décembre 2026</p>
     </div>
   </div>
 </div>

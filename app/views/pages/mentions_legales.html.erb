@@ -1,52 +1,88 @@
-<section id="mention_légales_content">
-  <h1 class="font-black text-5xl lg:text-5xl  mb-6 italic">
-    <%= page_title!('Mentions légales') %>
-  </h1>
-  <h2 class="text-xl font-black mt-8 mb-4">
-    1. Éditeur du site
-  </h2>
-  <p class="mb-4">
-    <%= image_tag 'New_logo.png', size: 150 %>
-    <b>AÏKKU (SAS)</b>
-    <br>
-    <br>
-    Siège social :
-    <br>
-    <br>
-    Tour Ariane - La Défense 
-    <br>
-    5, Place de la Pyramide
-    <br>
-    92800 PUTEAUX
-    <br>
-    FRANCE
-    <br>
-    <br>
-    SIREN : 934 780 735 R.C.S. Nanterre
-    <br>
-    <br>
-    SAS au capital de 42.000 €
-    <br>
-    <br>
-    Contact : <%= mail_to "contact@aikku.eu", class:"link" %> ou envoyer un message via notre 
-    <%= link_to "formulaire de contact", "https://www.aikku.eu/fr/contact?objet=Aikku%20COOPCOMM", class:'link' %>
-  </p>
-  <h2 class="text-xl font-black mt-8 mb-4">
-    2. Conception et développement
-  </h2>
-  <p class="mb-4">
-    Création de l'application en 2024. Conçue et développée par nous-même en Ruby on Rails  
-  </p>
-  <h2 class="text-xl font-black mt-8 mb-4">
-    3. Hébergement
-  </h2>
-  <p class="mb-4">
-    <strong>OVH Cloud</strong>
-    <br>
-    Groupe OVH SAS, 2 rue Kellermann, 59100 Roubaix (France).    
-  </p>
-  <h2 class="text-xl font-black mt-8">
-    <%= Date.current.year %> © AIKKU SAS - Tous droits réservés - 
-    <%= link_to 'www.aikku.eu', 'https://www.aikku.eu', class: 'hover:text-primary hover:underline' %>
-  </h2>
-</section>
+<% content_for :full_width, true %>
+<% page_title!("Mentions légales") %>
+
+<div class="bg-gradient-to-b from-[#eef5ff] to-white">
+  <header class="mx-auto max-w-5xl px-6 pb-10 pt-12 lg:px-12 lg:pt-16">
+    <p class="text-sm font-semibold uppercase tracking-wider text-[#691E9A]">Informations juridiques</p>
+    <h1 class="mt-3 text-4xl font-semibold tracking-tight text-slate-900 lg:text-5xl">
+      Mentions légales
+    </h1>
+    <p class="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600">
+      Retrouvez les informations relatives à l'éditeur et à l'hébergement de CoopComm.
+    </p>
+  </header>
+
+  <div class="mx-auto max-w-5xl space-y-6 px-6 pb-16 lg:px-12 lg:pb-20">
+    <section aria-labelledby="editeur-title" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+      <div class="flex items-start gap-4">
+        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#691E9A]/10 font-semibold text-[#691E9A]">01</span>
+        <div class="min-w-0">
+          <h2 id="editeur-title" class="text-2xl font-semibold tracking-tight text-slate-900">Éditeur du site</h2>
+          <div class="mt-6 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-start">
+            <div class="rounded-2xl bg-slate-50 p-5">
+              <%= image_tag "New_logo.png", alt: "AÏKKU", class: "mb-5 h-auto w-36" %>
+              <h3 class="text-lg font-semibold text-slate-900">AÏKKU (SAS)</h3>
+              <p class="mt-1 text-slate-600">SAS au capital de 88.400€</p>
+              <p class="mt-1 text-slate-600">SIREN : 934 780 735 R.C.S. Nanterre</p>
+            </div>
+
+            <div class="space-y-5">
+              <div>
+                <h3 class="font-semibold text-slate-900">Siège social</h3>
+                <address class="mt-2 not-italic leading-relaxed text-slate-600">
+                  Tour Ariane - La Défense<br>
+                  5, Place de la Pyramide<br>
+                  92800 PUTEAUX, France
+                </address>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-900">Contact</h3>
+                <p class="mt-2 leading-relaxed text-slate-600">
+                  <%= mail_to "contact@aikku.eu", "contact@aikku.eu",
+                        class: "font-medium text-[#691E9A] underline decoration-[#691E9A]/30 underline-offset-4 hover:decoration-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
+                  <span class="px-1 text-slate-400" aria-hidden="true">·</span>
+                  <%= link_to "Formulaire de contact",
+                        "https://www.aikku.eu/fr/contact?objet=Aikku%20COOPCOMM",
+                        class: "font-medium text-[#691E9A] underline decoration-[#691E9A]/30 underline-offset-4 hover:decoration-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="conception-title" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+      <div class="flex items-start gap-4">
+        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#691E9A]/10 font-semibold text-[#691E9A]">02</span>
+        <div>
+          <h2 id="conception-title" class="text-2xl font-semibold tracking-tight text-slate-900">Conception et développement</h2>
+          <p class="mt-3 leading-relaxed text-slate-600">
+            Application créée en 2024, conçue et développée par nos soins avec Ruby on Rails.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hebergement-title" class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8">
+      <div class="flex items-start gap-4">
+        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#691E9A]/10 font-semibold text-[#691E9A]">03</span>
+        <div>
+          <h2 id="hebergement-title" class="text-2xl font-semibold tracking-tight text-slate-900">Hébergement</h2>
+          <p class="mt-3 leading-relaxed text-slate-600">
+            <strong class="font-semibold text-slate-900">OVH Cloud</strong><br>
+            Groupe OVH SAS, 2 rue Kellermann, 59100 Roubaix (France).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-slate-200 px-2 pt-6 text-sm text-slate-500">
+      <p>
+        <%= Date.current.year %> © AIKKU SAS - Tous droits réservés.
+        <%= link_to "www.aikku.eu", "https://www.aikku.eu",
+              class: "font-medium text-[#691E9A] underline decoration-[#691E9A]/30 underline-offset-4 hover:decoration-[#691E9A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#691E9A]" %>
+      </p>
+    </footer>
+  </div>
+</div>
