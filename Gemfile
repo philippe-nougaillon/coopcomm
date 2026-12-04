@@ -105,9 +105,9 @@ gem 'spreadsheet', '~> 1.3'
 
 gem 'pundit', '~> 2.3'
 
-gem 'solid_queue', '~> 0.3.0'
+gem 'solid_queue', '~> 1.7'
 
-gem 'mission_control-jobs', '~> 0.2.1'
+gem 'mission_control-jobs', '~> 1.3'
 
 gem 'dry-events', '~> 1.0'
 
