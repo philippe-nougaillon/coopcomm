@@ -104,7 +104,8 @@ class MouvementsController < ApplicationController
 
   # Détermine de manière fiable la page vers laquelle rediriger l'utilisateur après le traitement du formulaire
   def set_redirect_path
-    @redirect_to = params[:redirect_to].present? ? params[:redirect_to] : mouvements_path
+    path = params[:redirect_to].to_s
+    @redirect_to = path.start_with?('/') && url_from(path) || mouvements_path
   end
 
   # Charge la réservation visée avant l'autorisation, pour que la policy statue
