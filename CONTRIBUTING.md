@@ -135,6 +135,17 @@ si le job `test` est vert (`.github/workflows/rails.yml`). Conséquences :
   attrape passera la CI et partira en production.
 - Un déploiement manuel reste possible depuis l'UI Hatchbox : il court-circuite ce
   garde-fou.
+- Le job `audit` **ne bloque pas le déploiement**. Rouge, il dit qu'une gem
+  (`bin/bundler-audit check --update`) ou un paquet JavaScript (`bin/importmap audit`) porte
+  une faille connue : mettre à jour la dépendance. Un avis qui ne concerne pas l'application
+  s'écarte dans `config/bundler-audit.yml`, avec la raison en commentaire sur sa ligne.
+- Le même job passe **Brakeman** sur le code (`bin/brakeman --no-pager`). Un avertissement se
+  corrige ; un faux positif s'écarte par `bin/brakeman -I`, **avec une note** (le job tombe
+  sans elle). Corriger un défaut écarté fait tomber le job tant que son entrée reste dans
+  `config/brakeman.ignore` : la retirer dans le même commit.
+- **Dependabot** ouvre chaque semaine une PR vers `staging` : une pour les montées mineures
+  et correctives des gems, une par montée majeure, une pour les actions GitHub. La fusionner
+  déploie la démonstration, comme tout push sur `staging`.
 
 ---
 

@@ -124,10 +124,15 @@ GEM
     bindex (0.8.1)
     bootsnap (1.26.2)
       msgpack (~> 1.5)
+    brakeman (8.1.1)
+      racc
     builder (3.3.0)
     bullet (8.3.1)
       activesupport (>= 3.0.0)
       uniform_notifier (~> 1.11)
+    bundler-audit (0.9.3)
+      bundler (>= 1.2.0)
+      thor (~> 1.0)
     capture_stdout (0.0.1)
     capybara (3.40.0)
       addressable
@@ -651,7 +656,9 @@ DEPENDENCIES
   audited (~> 5.6)
   aws-sdk-s3
   bootsnap
+  brakeman
   bullet
+  bundler-audit
   capture_stdout (~> 0.0.1)
   capybara
   csv (~> 3.3)

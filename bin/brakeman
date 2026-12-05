@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../config/boot'
+
+ARGV.unshift('--ensure-ignore-notes', '--ensure-no-obsolete-ignore-entries')
+load Gem.bin_path('brakeman', 'brakeman')

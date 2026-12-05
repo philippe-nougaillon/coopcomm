@@ -54,6 +54,8 @@ group :development, :test do
   gem 'guard'
   gem 'guard-livereload'
   gem 'guard-minitest'
+  gem 'bundler-audit', require: false
+  gem 'brakeman', require: false
 end
 
 group :development do
