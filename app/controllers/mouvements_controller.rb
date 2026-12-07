@@ -28,7 +28,7 @@ class MouvementsController < ApplicationController
     @mouvements = @mouvements.includes(:tool, :user)
 
     @mouvements = trier(@mouvements)
-    @pagy, @mouvements = pagy(@mouvements, items: 10)
+    @pagy, @mouvements = pagy(@mouvements, limit: 10)
   end
 
   # GET /mouvements/1 or /mouvements/1.json
@@ -104,7 +104,8 @@ class MouvementsController < ApplicationController
 
   # Détermine de manière fiable la page vers laquelle rediriger l'utilisateur après le traitement du formulaire
   def set_redirect_path
-    @redirect_to = params[:redirect_to].present? ? params[:redirect_to] : mouvements_path
+    path = params[:redirect_to].to_s
+    @redirect_to = path.start_with?('/') && url_from(path) || mouvements_path
   end
 
   # Charge la réservation visée avant l'autorisation, pour que la policy statue

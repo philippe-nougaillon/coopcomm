@@ -44,6 +44,26 @@ class MouvementsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'le formulaire de création retient la page d’origine, filtres compris' do
+    origine = tools_path(search: 'cisaille', date: JOUR.to_s)
+
+    get new_mouvement_url, params: { redirect_to: origine }
+
+    assert_equal origine, assigns(:redirect_to)
+  end
+
+  test 'le formulaire de création remplace un retour en javascript par la liste des mouvements' do
+    get new_mouvement_url, params: { redirect_to: "javascript://#{host}/%0aalert(document.domain)" }
+
+    assert_equal mouvements_path, assigns(:redirect_to)
+  end
+
+  test 'le formulaire de création remplace un retour vers un autre site par la liste des mouvements' do
+    get new_mouvement_url, params: { redirect_to: '//evil.example/piege' }
+
+    assert_equal mouvements_path, assigns(:redirect_to)
+  end
+
   test 'un mouvement est créé lorsque les paramètres sont valides' do
     assert_difference('Mouvement.count') do
       post mouvements_url, params: { mouvement: { tool_id: @mouvement.tool_id, état: @mouvement.état,
@@ -76,6 +96,24 @@ class MouvementsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_content
     assert_select 'input[type=hidden][name=?]', 'mouvement[tool_id]'
     assert_select 'select[name=?]', 'mouvement[tool_id]', false
+  end
+
+  test 'un mouvement créé ramène à la page d’origine, filtres compris' do
+    origine = tools_path(search: 'cisaille', date: JOUR.to_s)
+
+    post mouvements_url, params: { redirect_to: origine,
+                                   mouvement: { tool_id: @outil.id, état: 'panne', date: JOUR.to_s } }
+
+    assert_redirected_to origine
+  end
+
+  test 'un mouvement créé avec un retour vers un autre site ramène à la liste des mouvements' do
+    assert_difference('Mouvement.count') do
+      post mouvements_url, params: { redirect_to: 'https://evil.example/piege',
+                                     mouvement: { tool_id: @outil.id, état: 'panne', date: JOUR.to_s } }
+    end
+
+    assert_redirected_to mouvements_path
   end
 
   test 'le formulaire de modification est affiché avec succès' do

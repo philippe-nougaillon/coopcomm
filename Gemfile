@@ -5,7 +5,7 @@ source 'https://rubygems.org'
 ruby '4.0.10'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', '~> 8.1.3'
+gem 'rails', '~> 8.1.4'
 
 # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem 'sprockets-rails'
@@ -44,7 +44,8 @@ gem 'tzinfo-data', platforms: %i[windows jruby]
 gem 'bootsnap', require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.2'
+gem 'ruby-vips', '~> 2.3'
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -53,6 +54,8 @@ group :development, :test do
   gem 'guard'
   gem 'guard-livereload'
   gem 'guard-minitest'
+  gem 'bundler-audit', require: false
+  gem 'brakeman', require: false
 end
 
 group :development do
@@ -87,7 +90,7 @@ group :test do
   gem 'pdf-reader'
 end
 
-gem 'devise', '~> 4.9'
+gem 'devise', '~> 5.0'
 
 gem 'workflow', '~> 3.0'
 gem 'workflow-activerecord', '~> 6.0'
@@ -104,22 +107,16 @@ gem 'spreadsheet', '~> 1.3'
 
 gem 'pundit', '~> 2.3'
 
-gem 'solid_queue', '~> 0.3.0'
+gem 'solid_queue', '~> 1.7'
 
-gem 'mission_control-jobs', '~> 0.2.1'
+gem 'mission_control-jobs', '~> 1.3'
 
 gem 'dry-events', '~> 1.0'
 
-gem 'pagy', '~> 8.3'
+gem 'pagy', '~> 43.8'
 
 gem 'aws-sdk-s3', require: false
-gem 'langchainrb', '~> 0.13.4'
-
-gem 'mistral-ai', '~> 1.2'
-gem 'ruby-openai', '~> 7.1'
-
 gem 'csv', '~> 3.3'
-gem 'tiktoken_ruby', '~> 0.0.9'
 
 gem 'omniauth', '~> 2.1'
 
@@ -130,40 +127,40 @@ gem 'omniauth-google-oauth2', '~> 1.1'
 
 gem 'skylight'
 
-gem 'rqrcode', '~> 2.2'
+gem 'rqrcode', '~> 3.2'
 
 gem 'prawn', '~> 2.5'
 
 gem 'prawn-table', '~> 0.2.2'
 
-gem 'prawn-qrcode', '~> 0.5.2'
+gem 'prawn-qrcode', '~> 0.6.0'
 
-gem "prawn-svg", "~> 0.40.3"
+gem "prawn-svg", "~> 1.0"
 
 gem 'pg_search', '~> 2.3'
 
 gem 'twilio-ruby', '~> 7.4'
 
-gem 'discard', '~> 1.4'
+gem 'discard', '~> 2.0'
 
-gem 'rack-cors', '~> 2.0'
+gem 'rack-cors', '~> 3.0'
 
 gem 'simple_calendar', '~> 3.1'
 
 gem 'recaptcha', '~> 5.19'
 
-gem 'sitemap_generator', '~> 6.3'
+gem 'sitemap_generator', '~> 7.1'
 
 gem 'meta-tags', '~> 2.22'
 
-gem 'page_title_helper', '~> 10.0'
+gem 'page_title_helper', '~> 11.0'
 
 gem 'solid_cache', '~> 1.0'
 
 # Vues (matérialisées) PostgreSQL versionnées via migrations — alimentent le dashboard
 gem 'scenic', '~> 1.8'
 
-gem 'solid_cable', '~> 3.0'
+gem 'solid_cable', '~> 4.1'
 
 gem 'seed_dump', '~> 3.3'
 
@@ -171,7 +168,7 @@ gem 'markdown-rails', '~> 2.2'
 
 gem 'redcarpet', '~> 3.6'
 
-gem 'fetch-api', '~> 0.6.0'
+gem 'fetch-api', '~> 0.7.0'
 
 gem 'devise-security', '~> 0.18.0'
 
@@ -188,5 +185,3 @@ end
 gem "rack-attack", "~> 6.8"
 
 gem 'ruby_llm', '~> 2.1.1'
-# json 3 est incompatible avec ActiveSupport tant que Rails est sous 8.1.4
-gem 'json', '< 3'

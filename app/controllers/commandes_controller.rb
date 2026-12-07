@@ -34,16 +34,16 @@ class CommandesController < ApplicationController
 
     @commandes = @commandes.where(adherent_id: params[:adherent_id]) if params[:adherent_id].present?
 
-    @pagy, @commandes = pagy(trier(@commandes), items: 10)
+    @pagy, @commandes = pagy(trier(@commandes), limit: 10)
   end
 
   # GET /commandes/1 or /commandes/1.json
   def show
     @audits = trier(@commande.own_and_associated_audits.includes(:user))
-    @pagy, @audits = pagy(@audits, items: 10)
+    @pagy, @audits = pagy(@audits, limit: 10)
 
     @prestations = @commande.commande_lignes.includes(:prestation)
-    @pagy_prestations, @prestations = pagy(@prestations, items: 10)
+    @pagy_prestations, @prestations = pagy(@prestations, limit: 10)
 
   end
 

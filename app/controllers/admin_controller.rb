@@ -35,7 +35,7 @@ class AdminController < ApplicationController
     @audits = @audits.where(action: params[:action_name]) if params[:action_name].present?
 
     @audits = trier(@audits)
-    @pagy, @audits = pagy(@audits, items: 10)
+    @pagy, @audits = pagy(@audits, limit: 10)
   end
 
   def create_new_user

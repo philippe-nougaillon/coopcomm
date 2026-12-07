@@ -40,12 +40,8 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 4.0.7
-
-      - name: Install dependencies
-        run: |
-          gem install bundler
-          bundle install
+          ruby-version: 4.0.10
+          bundler-cache: true
 
       - name: Set up database and run tests
         env:
@@ -92,7 +88,7 @@ jobs:
   #     - name: Set up Ruby
   #       uses: ruby/setup-ruby@v1
   #       with:
-  #         ruby-version: 4.0.7
+  #         ruby-version: 4.0.10
   #
   #     - name: Install dependencies
   #       run: |
@@ -143,3 +139,32 @@ jobs:
         uses: hatchboxio/github-hatchbox-deploy-action@v2
         with:
           deploy_key: ${{ secrets.HATCHBOX_DEPLOY_KEY_PRODUCTION }}
+
+  # Hors du `needs` de deploy : un avis publié entre deux pushs ne doit pas bloquer un correctif.
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies (libvips)
+        run: sudo apt-get update && sudo apt-get install -y libvips
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 4.0.10
+          bundler-cache: true
+
+      - name: Scan for common Rails security vulnerabilities using static analysis
+        run: bin/brakeman --no-pager
+
+      - name: Scan for known security vulnerabilities in gems used
+        if: ${{ !cancelled() }}
+        run: bin/bundler-audit
+
+      - name: Scan for security vulnerabilities in JavaScript dependencies
+        if: ${{ !cancelled() }}
+        run: bin/importmap audit

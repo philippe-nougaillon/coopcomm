@@ -2,13 +2,11 @@
 
 require 'simplecov'
 
-unless SimpleCov.running
-  SimpleCov.start 'rails' do
-    add_group 'Components', 'app/components'
-    add_group 'Mailboxes', 'app/mailboxes'
-    add_group 'Policies', 'app/policies'
-    add_group 'PDFs', 'app/pdfs'
-    add_group 'Services', 'app/services'
-    add_group 'Subscriptions', 'app/subscriptions'
-  end
+SimpleCov.start 'rails' do
+  group 'Components', 'app/components'
+  group 'Mailboxes', 'app/mailboxes'
+  group 'Policies', 'app/policies'
+  group 'PDFs', 'app/pdfs'
+  group 'Services', 'app/services'
+  group 'Subscriptions', 'app/subscriptions'
 end
