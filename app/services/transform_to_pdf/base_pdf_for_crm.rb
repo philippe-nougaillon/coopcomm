@@ -14,8 +14,7 @@ module TransformToPdf
       # Renommé en @record pour éviter tout conflit de nom avec le document Prawn de Prawn::View
       @record = record
 
-      # Les polices intégrées de Prawn gèrent les accents français (Windows-1252)
-      Prawn::Fonts::AFM.hide_m17n_warning = true
+      Polices.call(document)
       
       @logo = LogoOrganisation.call(record.organisation)
     end

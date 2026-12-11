@@ -33,4 +33,9 @@ class EmailSubscription
   def on_create_newsletter(event)
     NotifConfirmEmailNewsletterJob.perform_later(event[:payload][:email])
   end
+
+  def on_aibbo_request(event)
+    aibot_log = AibotLog.find(event[:payload][:aibot_log_id])
+    NotifAibboRequestJob.perform_later(aibot_log)
+  end
 end

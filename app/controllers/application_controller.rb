@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  include Pagy::Backend
+  include Pagy::Method
   include Pundit::Authorization
   include Triable
   rescue_from Pundit::NotAuthorizedError, with: :user_not_authorized
-  rescue_from Pagy::OverflowError, with: :pagy_wrong_page
+  rescue_from Pagy::RangeError, with: :pagy_wrong_page
   before_action :authenticate_user!
   before_action :prepare_exception_notifier
   # Toute action qui oublie `authorize` lève une erreur. Exemption ponctuelle :

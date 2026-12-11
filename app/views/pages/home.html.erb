@@ -11,7 +11,7 @@
   <div class="w-full bg-white rounded-3xl shadow-lg min-h-[90px] flex items-center p-4 md:p-6">
     <div class="w-full flex flex-row items-center justify-between gap-4">
 
-      <div>
+      <div class="min-w-0 break-words">
         <h1 class="text-xl md:text-3xl lg:text-4xl font-black text-slate-900">
           <%= page_title!("Bonjour") %>, <%= current_user.prénom %>
         </h1>
@@ -19,16 +19,15 @@
           <p class="text-slate-600 font-medium text-xs md:text-base lg:text-lg">
             <%= current_user.organisation.nom %>
           </p>
-          <time datetime="<%= Date.today.to_s %>" class="font-medium text-xs md:text-sm lg:text-base text-slate-600">
-            <span class="hidden md:block"><%= l(Date.today, format: :custom) %> &bull; <%= Time.now.strftime("%Hh%M") %></span>
-            <span class="block md:hidden"><%= Time.now.strftime("%Y-%m-%d") %> &bull; <%= Time.now.strftime("%H:%M") %></span>
+          <time datetime="<%= Date.current.to_s %>" class="font-medium text-xs md:text-sm lg:text-base text-slate-600">
+            <%= l(Date.current, format: :custom) %> &bull; <%= Time.current.strftime("%Hh%M") %>
           </time>
         </div>
       </div>
 
       <% if @forecasts && @forecasts["city"] && @forecasts["forecast"] %>
         <% forecast = @forecasts["forecast"].first.third %>
-        <div class="flex-shrink-0 flex flex-col items-end">
+        <div class="flex flex-col items-end">
           <p class="hidden md:block text-xs md:text-base font-bold uppercase text-slate-500">
             <%= @forecasts["city"]["name"] %>
           </p>
@@ -41,7 +40,7 @@
               <span class="hidden md:block">Pluie <%= forecast["probarain"] %>%</span>
             </div>
           </div>
-          <%= link_to meteo_path, class: "inline-flex items-center gap-2 text-xs md:text-base text-primary font-medium hover:underline transition group" do %>
+          <%= link_to meteo_path, class: "inline-flex items-center text-right gap-2 text-xs md:text-base text-primary font-medium hover:underline transition group" do %>
                 Prévisions à venir</span>
             <%= embedded_svg "icons/arrow_forward.svg", class: "w-3 h-3 fill-current transition-transform group-hover:translate-x-0.5" %>
           <% end %>

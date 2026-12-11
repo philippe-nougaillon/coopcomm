@@ -32,7 +32,8 @@ class ApplicationMailerTest < ActionMailer::TestCase
     'de pointage terminé automatiquement' => lambda {
       NotificationMailer.intervention_pointage_terminee_automatiquement(interventions(:intervention_paris), DESTINATAIRE)
     },
-    'de relance des cotations à signer' => -> { NotificationMailer.cotations_a_signer_relance(users(:weil), [cotations(:cotation_paris)], 'Relance') }
+    'de relance des cotations à signer' => -> { NotificationMailer.cotations_a_signer_relance(users(:weil), [cotations(:cotation_paris)], 'Relance') },
+    'de fin d’analyse des conventions' => -> { NotificationMailer.analyses_terminees(users(:hidalgo)) }
   }.freeze
 
   setup do
@@ -55,8 +56,8 @@ class ApplicationMailerTest < ActionMailer::TestCase
   end
 
   test 'tout nouveau mail de NotificationMailer rejoint la liste des mails portant le logo de leur organisation (critique)' do
-    assert_equal NotificationMailer.action_methods.size - 2, MAILS_D_UNE_ORGANISATION.size,
-                 'seuls la confirmation de newsletter et l’avis d’inscription confirmée ne posent pas d’organisation : un nouveau mail pose @organisation et rejoint la liste'
+    assert_equal NotificationMailer.action_methods.size - 3, MAILS_D_UNE_ORGANISATION.size,
+                 'seuls la confirmation de newsletter, l’avis d’inscription confirmée et la requête AÏBBO ne posent pas d’organisation : un nouveau mail pose @organisation et rejoint la liste'
   end
 
   # ==================== /TESTS CRITIQUES ====================

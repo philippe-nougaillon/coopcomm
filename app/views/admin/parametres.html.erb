@@ -93,10 +93,10 @@
         <% if @pagy&.pages.to_i > 1 %>
           <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full mt-4 rounded-b-xl">
             <div class="w-full sm:w-auto sm:flex-1 flex justify-center">
-              <%= pagy_nav(@pagy).html_safe %>
+              <%= @pagy.series_nav.html_safe %>
             </div>
             <div class="text-slate-500 text-center text-sm w-full">
-              <%= pagy_info(@pagy, item_name: "services").html_safe %>
+              <%= @pagy.info_tag(item_name: "services").html_safe %>
             </div>
           </div>
         <% end %>
@@ -145,10 +145,10 @@
         <% if @pagy&.pages.to_i > 1 %>
           <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full mt-4 rounded-b-xl">
             <div class="w-full sm:w-auto sm:flex-1 flex justify-center">
-              <%= pagy_nav(@pagy).html_safe %>
+              <%= @pagy.series_nav.html_safe %>
             </div>
             <div class="text-slate-500 text-center text-sm w-full">
-              <%= pagy_info(@pagy, item_name: "sites").html_safe %>
+              <%= @pagy.info_tag(item_name: "sites").html_safe %>
             </div>
           </div>
         <% end %>
@@ -200,10 +200,10 @@
         <% if @pagy&.pages.to_i > 1 %>
           <div class="flex flex-col justify-center p-4 border-t border-slate-100 bg-slate-50/50 w-full mt-4 rounded-b-xl">
             <div class="w-full sm:w-auto sm:flex-1 flex justify-center">
-              <%= pagy_nav(@pagy).html_safe %>
+              <%= @pagy.series_nav.html_safe %>
             </div>
             <div class="text-slate-500 text-center text-sm w-full">
-              <%= pagy_info(@pagy, item_name: "prestations").html_safe %>
+              <%= @pagy.info_tag(item_name: "prestations").html_safe %>
             </div>
           </div>
         <% end %>

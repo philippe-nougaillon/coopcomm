@@ -55,6 +55,8 @@ Rails.application.routes.draw do
   end
   match 'notifications', to: 'mail_logs#index', via: :get
 
+  resources :aibot_logs, only: %i[index show]
+
   resources :mouvements, only: %i[index new create edit update]
   resources :tools do
     resources :mouvements, only: [] do
@@ -74,9 +76,14 @@ Rails.application.routes.draw do
     member do
       delete :purge_photo
       delete :purge_document
+      get :copie
+      post :copier
     end
   end
   match 'doc', to: redirect('/documentation'), via: :get
+  resources :copies_wiki, only: :create do
+    get :auteurs, on: :collection
+  end
 
   resources :interventions do
     member do
@@ -164,11 +171,15 @@ Rails.application.routes.draw do
   resources :conventions do
     collection do
       get :services_for_adherent
+      get :analyses
+      post :analyses, action: :analyser
     end
 
     member do
       # Ajout de constraints: { filename: /.*/ } pour accepter les points (ex: .pdf) dans l'URL
       get 'pdf(/*filename)', action: :pdf, as: :pdf, format: false, constraints: { filename: /.*/ }
+      post :relancer
+      patch :valider
     end
   end
 

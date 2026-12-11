@@ -1,0 +1,166 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "007220d8ee684af26d816894b2e35e6e28bdf77aa150618c02fe4d30a3683fa6",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/aibbo/outil_interventions.rb",
+      "line": 104,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "interventions.group(\"to_char(interventions.#{colonne} AT TIME ZONE 'UTC' AT TIME ZONE '#{Time.zone.tzinfo.name}', 'YYYY-MM')\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Aibbo::OutilInterventions",
+        "method": "groupes_par"
+      },
+      "user_input": "colonne",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : colonne tirée du dictionnaire fermé DATES, fuseau de la configuration."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "4eafb53785ee57a94747fab1a430b407135f29f32de0199b33980b3b98c08a2d",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/dashboard_controller.rb",
+      "line": 159,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Arel.sql(\"CASE #{bornes[(1...-1)].to_a.each_with_index.map do\n \"WHEN #{Arel.sql(\"(#{\"COALESCE(interventions.d\\u00E9but, interventions.d\\u00E9but_pr\\u00E9vue)\"})::date\")} < '#{borne}' THEN #{rang}\"\n end.join(\" \")} ELSE #{(tranches.size - 1)} END\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "DashboardController",
+        "method": "activite_des_agents"
+      },
+      "user_input": "bornes[(1...-1)].to_a.each_with_index.map do\n \"WHEN #{Arel.sql(\"(#{\"COALESCE(interventions.d\\u00E9but, interventions.d\\u00E9but_pr\\u00E9vue)\"})::date\")} < '#{borne}' THEN #{rang}\"\n end.join(\" \")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : expression SQL en constante (Intervention::EFFECTIVE_DEBUT_SQL), bornes en objets Date calculés, rang entier."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "7e7ee663dd043c3c83222afcc937392eef62e59fe26343d111daec003d77ec4c",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/adherent_crm_controller.rb",
+      "line": 45,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "scope.where(\"#{table}.ref ILIKE :s OR #{table}.intitul\\u00E9 ILIKE :s\", :s => (\"%#{params[:search]}%\")).where(:adherent_id => params[:adhérent_ids]).where(:service_id => params[:service_ids]).where(\"#{table}.workflow_state = ?\", params[:workflow_state].to_s.downcase)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "AdherentCrmController",
+        "method": "apply_filters"
+      },
+      "user_input": "table",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : le nom de table est un littéral passé par le contrôleur (cotations, commandes, factures), la recherche est liée."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "cc899e0a199d0bf2680536a51f1e0a659d2ae0cde4de766c2167791b444e8411",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/conventions_de_l_annee.rb",
+      "line": 34,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "conventions.joins(\"LEFT JOIN interventions ON interventions.adherent_id = conventions.user_id AND interventions.service_id = conventions.service_id AND interventions.d\\u00E9but >= #{\"GREATEST(conventions.date_d\\u00E9but, '#{annee.begin}')\"} AND interventions.d\\u00E9but < #{\"LEAST(conventions.date_fin_pr\\u00E9vue, '#{annee.end}') + 1\"}\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ConventionsDeLAnnee",
+        "method": "self.avec_heures"
+      },
+      "user_input": "annee.begin",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : bornes de l'année civile en cours (Date.current.all_year)."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "d1b719390f714210a96581063c3afa893e37e1612ba094a098ea6754d6dfd8fe",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/dashboard_controller.rb",
+      "line": 135,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "Intervention.where(:service => ([services.find do\n (service.nom == params[:agents_service])\n end])).where.not(:workflow_state => ([\"pointage activ\\u00E9\", \"nouveau\"])).where(\"#{Arel.sql(\"(#{\"COALESCE(interventions.d\\u00E9but, interventions.d\\u00E9but_pr\\u00E9vue)\"})::date\")} BETWEEN ? AND ?\", (mois_de_la_periode(start_date, end_date) or (mois_de_la_periode(start_date, end_date).select do\n (m <= Date.current.beginning_of_month)\n end or mois_de_la_periode(start_date, end_date)).last(derniers)).first, (mois_de_la_periode((mois_de_la_periode(start_date, end_date) or (mois_de_la_periode(start_date, end_date).select do\n (m <= Date.current.beginning_of_month)\n end or mois_de_la_periode(start_date, end_date)).last(derniers)).first, end_date) or (mois_de_la_periode((mois_de_la_periode(start_date, end_date) or (mois_de_la_periode(start_date, end_date).select do\n (m <= Date.current.beginning_of_month)\n end or mois_de_la_periode(start_date, end_date)).last(derniers)).first, end_date).select do\n (m <= Date.current.beginning_of_month)\n end or mois_de_la_periode((mois_de_la_periode(start_date, end_date) or (mois_de_la_periode(start_date, end_date).select do\n (m <= Date.current.beginning_of_month)\n end or mois_de_la_periode(start_date, end_date)).last(derniers)).first, end_date)).last(derniers)).last.end_of_month)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "DashboardController",
+        "method": "activite_des_agents"
+      },
+      "user_input": "Arel.sql(\"(#{\"COALESCE(interventions.d\\u00E9but, interventions.d\\u00E9but_pr\\u00E9vue)\"})::date\")",
+      "confidence": "Medium",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : expression SQL en constante (Intervention::EFFECTIVE_DEBUT_SQL), bornes en objets Date calculés, rang entier."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "ebfbc0bd8fa0ebf246b6e9523082ddf8ce3feacfd4fb38f52cdfef4b3ab68707",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/services/aibbo/outil_crm.rb",
+      "line": 105,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "scope.group(\"to_char(#{scope.table_name}.created_at AT TIME ZONE 'UTC' AT TIME ZONE '#{Time.zone.tzinfo.name}', 'YYYY-MM')\")",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "Aibbo::OutilCrm",
+        "method": "groupes"
+      },
+      "user_input": "Time.zone.tzinfo.name",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : nom de table du modèle et fuseau de la configuration."
+    },
+    {
+      "warning_type": "SQL Injection",
+      "warning_code": 0,
+      "fingerprint": "f18aeeb71e876751399ca24aaded8b7d5fa7464ef97968732eeb162b22838ef8",
+      "check_name": "SQL",
+      "message": "Possible SQL injection",
+      "file": "app/controllers/adherent_crm_controller.rb",
+      "line": 33,
+      "link": "https://brakemanscanner.org/docs/warning_types/sql_injection/",
+      "code": "scope.where(\"#{table}.ref ILIKE :s OR #{table}.intitul\\u00E9 ILIKE :s\", :s => (\"%#{params[:search]}%\"))",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "AdherentCrmController",
+        "method": "apply_filters"
+      },
+      "user_input": "table",
+      "confidence": "Weak",
+      "cwe_id": [
+        89
+      ],
+      "note": "Faux positif : le nom de table est un littéral passé par le contrôleur (cotations, commandes, factures), la recherche est liée."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

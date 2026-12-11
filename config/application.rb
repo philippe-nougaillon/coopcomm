@@ -37,6 +37,7 @@ module Coopcomm
     # You might want to implement some kind of authentication for this in your app.
     # To make this easier, you can specify a different controller as the base class
     config.mission_control.jobs.base_controller_class = 'MissionControlAdminController'
+    config.mission_control.jobs.http_basic_auth_enabled = false
 
     # config/application.rb
     config.i18n.load_path += Dir[Rails.root.join('config/locales/**/*.yml')]

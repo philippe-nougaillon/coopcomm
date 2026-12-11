@@ -5,6 +5,7 @@
 /* Contenedor Flex de Pagy */
 .pagy {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
@@ -38,9 +39,9 @@
 }
 
 /* Círculo de la página actual (activa) */
-.pagy .current,
+.pagy [aria-current="page"],
 .pagy > em,
-.pagy > .current {
+.pagy > [aria-current="page"] {
   background-color: #0284c7 !important; /* Tu azul corporativo */
   color: #ffffff !important;
   font-weight: 600;
@@ -147,7 +148,7 @@
 }
 
 /* Puntos suspensivos (...) */
-.pagy .gap {
+.pagy [role="separator"] {
   background-color: transparent !important;
 }
 

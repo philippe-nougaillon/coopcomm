@@ -16,9 +16,9 @@
     { label: "En savoir plus",          anchor: "savoir-plus" }
   ]
 
-  link_class        = "text-sm font-medium text-gray-700 hover:text-[#50b9df] transition py-2"
+  link_class        = "text-sm font-medium text-gray-700 hover:text-[#50b9df] transition py-2 whitespace-nowrap"
   mobile_link_class = "block text-center px-5 py-3 text-base font-medium text-gray-700"
-  login_class       = "bg-[#50b9df] rounded-full text-white font-medium hover:bg-[#48a7c8] transition"
+  login_class       = "bg-[#50b9df] rounded-full text-white font-medium hover:bg-[#48a7c8] transition whitespace-nowrap"
   signup_class      = "bg-[#db2767] rounded-full text-white font-medium hover:bg-[#a8174f] transition"
 %>
 
@@ -26,7 +26,7 @@
   <div class="flex items-center justify-between">
 
     <%= link_to root_path do %>
-      <%= image_tag "CoopComm.png", class: "h-6 md:h-10 #{'ml-6 sm:ml-0' if params[:controller] == 'wiki_pages'}" %>
+      <%= image_tag "CoopComm.png", class: "h-6 md:h-10 shrink-0 #{'ml-6 sm:ml-0' if params[:controller] == 'wiki_pages'}" %>
     <% end %>
 
     <button type="button" class="xl:hidden text-3xl focus:outline-none" data-testid="dropdown_mobile"
@@ -40,9 +40,9 @@
       </span>
     </button>
 
-    <%# ---------- Desktop ---------- %>
+    <%# laptop %>
     <nav class="hidden xl:block" aria-label="Navigation principale">
-      <ul class="flex flex-row items-center gap-4 lg:gap-6">
+      <ul class="flex flex-row items-center gap-6">
 
         <% main_links_before.each do |l| %>
           <li><%= link_to l[:label], root_path(anchor: l[:anchor]), class: link_class %></li>
@@ -86,7 +86,7 @@
 
         <li>
           <%= link_to "Se connecter", new_user_session_path,
-                class: "inline-block px-4 py-2 text-sm #{login_class}" %>
+                class: "inline-block px-5 py-2 text-sm #{login_class}" %>
         </li>
         <li>
           <%= link_to "S'inscrire", new_user_registration_path,
@@ -96,7 +96,7 @@
     </nav>
   </div>
 
-  <%# ---------- Mobile ---------- %>
+  <%# Mobile  %>
   <div id="menu-mobile" data-navbar-target="menu"
        class="hidden xl:hidden bg-white pt-6 pb-2 flex flex-col items-center gap-3">
 

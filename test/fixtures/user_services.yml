@@ -139,3 +139,11 @@ administrateur_seul_service_unique:
 administrateur_desactive_service_unique:
   user: administrateur_desactive
   service: service_unique
+
+adherent_marseille_avec_adresse_et_memo_service_marseille:
+  user: adherent_marseille_avec_adresse_et_memo
+  service: service_marseille
+
+adherent_avec_adresse_service_marseille2:
+  user: adherent_avec_adresse
+  service: service_marseille2

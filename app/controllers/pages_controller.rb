@@ -11,7 +11,7 @@ class PagesController < ApplicationController
   layout :define_layout
 
   def define_layout
-    if params[:action] == 'welcome'
+    if %w[welcome aide].include?(params[:action])
       'welcome'
     else
       'application'
@@ -34,12 +34,8 @@ class PagesController < ApplicationController
       end
 
       begin
-        llm = Langchain::LLM::MistralAI.new(api_key: ENV['MISTRAL_AI_API_KEY'])
-        @results = llm.chat(messages: [{ role: 'user',
-                                         content: "Génère moi des nouvelles tâches en te basant sur cette liste : #{description_list.join(', ')}" }]).chat_completion
-        # filter_html : la sortie du LLM est influençable par les descriptions
-        # d'interventions (injection de prompt) — jamais de HTML brut depuis le LLM.
-        @results = Redcarpet::Markdown.new(Redcarpet::Render::HTML.new(filter_html: true, safe_links_only: true), {}).render(@results)
+        @results = ChatMistral.call.ask("Génère moi des nouvelles tâches en te basant sur cette liste : #{description_list.join(', ')}").content
+        @results = MettreEnFormeReponseIa.call(@results)
       rescue StandardError
         @is_failed = true
         @results = 'Veuillez attendre quelques secondes avant de réessayer'
@@ -51,7 +47,8 @@ class PagesController < ApplicationController
 
   def mentions_legales; end
 
-  def aide; end
+  def aide
+  end
 
   def welcome; end
 
@@ -79,11 +76,9 @@ class PagesController < ApplicationController
                      .includes(:service, :organisation)
                      .first(2)
 
-    @messages = current_user.messages
-                            .where(read_at: nil)
-                            .joins(:from_user)
-                            .ordered
-                            .first(3)
+    @discussions = DiscussionsRecentes.call(current_user)
+                                      .select { |discussion| discussion[:unread_count].positive? }
+                                      .first(3)
 
     @annonces = Message.annonces_pour(current_user).ordered.first(3)
 

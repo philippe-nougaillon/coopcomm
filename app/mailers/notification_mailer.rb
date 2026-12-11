@@ -217,4 +217,30 @@ class NotificationMailer < ApplicationMailer
     @subscribed = BrevoNewsletter.subscribed?(user.email)
     mail(to: ENV['SUPER_ADMIN'], subject: '[COOPCOMM] Nouvel utilisateur confirmé')
   end
+
+  def aibbo_request(aibot_log)
+    @aibot_log = aibot_log
+
+    mail(to: ENV['BCC_NOTIFICATION_EMAILS'].presence,
+         subject: '[COOPCOMM] Requête AIBOT').tap do |message|
+      message.mailgun_options = {
+        'tag' => ['requête aibot']
+      }
+    end
+  end
+
+  def analyses_terminees(deposant)
+    @deposant = deposant
+    @organisation = deposant.organisation
+    @a_valider = deposant.conventions_deposees.with_analysé_state.count
+    @en_echec = deposant.conventions_deposees.with_échec_state.count
+
+    mail(to: deposant.email,
+         bcc: ENV['BCC_NOTIFICATION_EMAILS'].presence,
+         subject: '[COOPCOMM] Analyse des conventions terminée').tap do |message|
+      message.mailgun_options = {
+        'tag' => ['analyse des conventions']
+      }
+    end
+  end
 end

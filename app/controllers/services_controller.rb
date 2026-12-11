@@ -18,7 +18,7 @@ class ServicesController < ApplicationController
   #   end
 
   #   @services = @services.reorder(Arel.sql("#{sort_column} #{sort_direction}"))
-  #   @pagy, @services = pagy(@services, items: 10)
+  #   @pagy, @services = pagy(@services, limit: 10)
   # end
 
   # GET /services/1 or /services/1.json

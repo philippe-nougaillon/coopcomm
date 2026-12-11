@@ -61,7 +61,7 @@ class InterventionsController < ApplicationController
     respond_to do |format|
       format.html do
         @audits = trier(@intervention.own_and_associated_audits.includes(:user))
-        @pagy, @audits = pagy(@audits, items: 10)
+        @pagy, @audits = pagy(@audits, limit: 10)
       end
 
       format.pdf do

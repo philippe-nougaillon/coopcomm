@@ -1,14 +1,13 @@
 <%
-    commitments = 
-    [
-      "Développée et hébergée en France",
-      "Code source ouvert",
-      "Conforme RGPD"
-    ]
+  commitments = [
+    "Développée et hébergée en France",
+    "Code source ouvert",
+    "Conforme RGPD"
+  ]
 %>
 
-<section class=" bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 py-16 lg:py-24 px-6 lg:px-16 flex flex-col gap-6 md:flex-row">
-  <div class="flex-1 md:m-10">
+<section class="bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200 py-16 px-6 lg:px-16 flex flex-col xl:flex-row items-center gap-6">
+  <div class="flex-1 w-full xl:m-10">
     <h1 class="text-4xl text-center lg:text-7xl font-extrabold text-slate-900 tracking-tight">
       <span class="bg-clip-text text-transparent" style="background-image: linear-gradient(to right, #47b5db, #bc437e, #8043ad);">
         Mutualisez mieux,
@@ -17,34 +16,49 @@
       dépensez moins !
     </h1>
 
-    <section aria-label="Nos engagements" class="pt-2 pb-2 md:pb-8">
-      <ul class=" my-8  flex flex-wrap justify-center gap-2 md:gap-6 text-sm font-semibold text-slate-700">
+    <section aria-label="Nos engagements" class="pt-2 pb-2 xl:pb-6">
+      <ul class="mt-8 mb-5 max-w-2xl mx-auto flex flex-col md:flex-row gap-x-6 gap-y-3.5 text-sm font-semibold text-slate-700">
         <% commitments.each do |label| %>
-          <li class="flex items-center gap-2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-[#691E9A]" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-            <%= label %>
+          <li class="flex items-center justify-center sm:justify-start gap-2.5">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 shrink-0 text-[#691E9A]" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+            <span><%= label %></span>
           </li>
         <% end %>
       </ul>
     </section>
 
-    <p class="text-lg lg:text-2xl text-justify text-slate-600  m-4 leading-relaxed">
+    <p class="text-lg lg:text-2xl text-justify text-slate-600 m-4 leading-relaxed">
       CoopComm est la plateforme collaborative pensée pour les communautés de communes : gérez vos plannings d'agents, partagez votre matériel et automatisez votre facturation en un clic.
     </p>
 
     <div class="flex flex-col mt-10 sm:flex-row justify-center text-center items-center gap-4 pt-4">
       <%= link_to "S'inscrire", new_user_registration_path,
-          class: "#{PagesHelper::BUTTON_BASE} w-72 md:inline-block bg-[#db2767] text-white shadow-md
+          class: "#{PagesHelper::BUTTON_BASE} w-72 sm:inline-block bg-[#db2767] text-white shadow-md
                   transition-all duration-200
                   hover:bg-[#a8174f] hover:shadow-xl hover:-translate-y-0.5" %>
       <%= link_to "Voir les fonctionnalités", "#features",
-          class: "#{PagesHelper::BUTTON_BASE} w-72 md:inline-block bg-white border border-slate-200
+          class: "#{PagesHelper::BUTTON_BASE} w-72 sm:inline-block bg-white border border-slate-200
                   transition-all duration-200
                   hover:bg-[#db2767]/10 hover:border-[#db2767] hover:text-[#db2767] hover:-translate-y-0.5" %>
     </div>
   </div>
 
-  <div class="flex-1 pt-10 max-w-4xl mx-auto">
-    <%= image_tag "ecrans.avif", class: "w-full", alt: "Plateforme CoopComm" %>
+  <div class="flex-1 w-full pt-10 xl:pt-0 max-w-4xl mx-auto">
+    <%= image_tag "ecrans.avif", class: "w-full h-auto", alt: "Plateforme CoopComm" %>
+    
+    <div class="flex justify-end mt-4">
+      <%= link_to "https://comptoir-du-libre.org/fr/softwares/800", target: "_blank", rel: "noopener noreferrer",
+          class: "group inline-flex items-center gap-3 bg-white/80 hover:bg-white backdrop-blur-xs border border-slate-200/80 shadow-xs rounded-full px-4 py-1.5 text-xs font-medium text-slate-600 transition-all hover:shadow-sm hover:border-[#691E9A]/30" do %>
+        <span class="whitespace-nowrap hover:underline decoration-slate-300 hover:underline-offset-4 group-hover:decoration-[#691E9A]">
+          Répertorié au Comptoir du Libre
+        </span>
+        <span class="w-16 inline-flex items-center [&>svg]:w-full [&>svg]:h-auto">
+          <%= embedded_svg "adullact.svg", title: "Logo ADULLACT" %>
+        </span>
+      <% end %>
+    </div>
   </div>
+
 </section>

@@ -17,7 +17,7 @@ class UsersController < ApplicationController
     # Périmètre de services filtré (menu + pré-filtre admin), cf. ApplicationController.
     @users = User.by_service(scoped_services(:services))
 
-    @users = @users.unscoped.discarded if params[:discarded].present?
+    @users = @users.with_discarded.discarded if params[:discarded].present?
     @users = @users.ordered
 
     if params[:search].present?
@@ -43,7 +43,7 @@ class UsersController < ApplicationController
     respond_to do |format|
       format.html do
         @users = trier(@users)
-        @pagy, @users = pagy(@users, items: 10)
+        @pagy, @users = pagy(@users, limit: 10)
       end
 
       format.xls do
@@ -75,12 +75,7 @@ class UsersController < ApplicationController
       end
     end
 
-    page_number = [params[:page].to_i, 1].max
-    items_per_page = 10
-    
-    @audits = filtered_audits.slice((page_number - 1) * items_per_page, items_per_page) || []
-    
-    @pagy = Pagy.new(count: filtered_audits.size, page: page_number, items: items_per_page)
+    @pagy, @audits = pagy(filtered_audits, limit: 10)
   end
 
   # GET /users/1/edit
@@ -164,7 +159,7 @@ class UsersController < ApplicationController
     @agents = @agents.with_attached_profile_picture
 
     @agents = trier(@agents)
-    @pagy, @agents = pagy(@agents, items: 10)
+    @pagy, @agents = pagy(@agents, limit: 10)
   end
 
   def import; end
