@@ -37,4 +37,8 @@ class MessageriePolicy < ApplicationPolicy
   def send_annonce?
     annonces? && (administrateur? || (user.manager? && record.is_a?(Service)))
   end
+
+  def aibbo?
+    user&.super_admin?
+  end
 end

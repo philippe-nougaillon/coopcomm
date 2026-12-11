@@ -3,11 +3,13 @@
 require 'test_helper'
 require_relative '../support/faux_modele'
 require_relative '../support/faux_ovh'
+require_relative '../support/premium_access'
 
 class ConventionsControllerTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
   include FauxModele
   include FauxOvh
+  include PremiumAccess
 
   setup do
     travel_to Time.zone.local(2026, 10, 26, 12)
@@ -19,6 +21,7 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
     @analyse = conventions(:analyse_de_weil)
     @analyse_sans_adherent = conventions(:analyse_sans_adherent)
     @today = Date.current
+    grant_premium(@admin, users(:hidalgo))
     sign_in @admin
   end
 
@@ -83,6 +86,29 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_includes assigns(:conventions), conventions(:convention_sans_fin)
     assert_not_includes assigns(:conventions), @convention
+  end
+
+  test 'l’importation des conventions par l’IA est proposée sans mention premium à un compte premium' do
+    get conventions_url
+
+    assert_dom 'a[href=?]', analyses_conventions_path, text: /Importation des conventions/
+    assert_dom 'a[href=?]', analyses_conventions_path, text: /Premium/, count: 0
+  end
+
+  test 'l’importation des conventions par l’IA est marquée premium pour un administrateur sans accès premium' do
+    revoke_premium
+
+    get conventions_url
+
+    assert_dom 'a[href=?]', analyses_conventions_path, text: /Importation des conventions \(Premium 👑\)/
+  end
+
+  test 'l’importation des conventions par l’IA n’est pas proposée à un adhérent' do
+    sign_in @adherent
+
+    get conventions_url
+
+    assert_dom 'a[href=?]', analyses_conventions_path, count: 0
   end
 
   test 'une convention est affichée avec succès' do
@@ -209,6 +235,15 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_dom 'li', text: 'Cet adhérent a déjà une convention pour ce service dans cette période.'
     assert_dom 'a[href=?]', convention_path(@convention), text: 'Voir la convention existante'
+  end
+
+  test 'une analyse n’est pas affichée à un compte sans accès premium (critique)' do
+    revoke_premium
+
+    get convention_url(@analyse)
+
+    assert_redirected_to root_path
+    assert_equal "Vous n'êtes pas autorisé à effectuer cette action.", flash[:alert]
   end
 
   test 'le formulaire de création est affiché avec succès' do
@@ -434,6 +469,17 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
     assert_predicate analyse.reload, :échec?
   end
 
+  test 'une analyse en échec n’est pas relancée par un compte sans accès premium (critique)' do
+    revoke_premium
+    analyse = conventions(:analyse_en_echec)
+
+    assert_no_enqueued_jobs only: AnalyserConventionJob do
+      post relancer_convention_url(analyse)
+    end
+
+    assert_predicate analyse.reload, :échec?
+  end
+
   test 'une analyse complète est validée et reçoit sa référence' do
     patch valider_convention_url(@analyse)
 
@@ -459,6 +505,14 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to convention_path(analyse)
     assert_equal 'Cette convention ne peut pas être validée.', flash[:alert]
     assert_predicate analyse.reload, :en_attente?
+  end
+
+  test 'une analyse complète n’est pas validée par un compte sans accès premium (critique)' do
+    revoke_premium
+
+    patch valider_convention_url(@analyse)
+
+    assert_predicate @analyse.reload, :analysé?
   end
 
   test 'la liste des analyses est affichée avec succès' do
@@ -691,6 +745,15 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "L'analyse par l'IA n'est pas configurée sur cette instance.", flash[:alert]
   end
 
+  test 'la liste des analyses est refusée à un compte sans accès premium (critique)' do
+    revoke_premium
+
+    get analyses_conventions_url
+
+    assert_redirected_to root_path
+    assert_equal "Vous n'êtes pas autorisé à effectuer cette action.", flash[:alert]
+  end
+
   test 'un document déposé devient une convention en attente d’analyse au nom du déposant, mise en file' do
     assert_difference 'Convention.count', 1 do
       assert_enqueued_jobs 1, only: AnalyserConventionJob do
@@ -753,6 +816,16 @@ class ConventionsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to conventions_path
+  end
+
+  test 'un document déposé par un compte sans accès premium n’est ni enregistré ni analysé (critique)' do
+    revoke_premium
+
+    assert_no_difference 'Convention.count' do
+      assert_no_enqueued_jobs only: AnalyserConventionJob do
+        post analyses_conventions_url, params: { convention: { document: [fixture_file_upload('exemple.pdf', 'application/pdf')] } }
+      end
+    end
   end
 
   test 'un slug de convention inconnu redirige sans planter' do

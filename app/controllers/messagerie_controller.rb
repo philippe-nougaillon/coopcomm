@@ -25,6 +25,8 @@ class MessagerieController < ApplicationController
     # Interlocuteur inexistant ou soi-même → retour à l'accueil de la messagerie
     return redirect_to(messagerie_path) if @destinataire.nil? || @destinataire.id == current_user.id
 
+    authorize :messagerie, :aibbo? if @destinataire.is_aibot?
+
     # On récupère les messages envoyés et reçus avec cet interlocuteur
     @messages = Message
                 .where(from_id: current_user.id, to_id: @destinataire.id)
@@ -53,6 +55,8 @@ class MessagerieController < ApplicationController
     # Le destinataire doit être joignable (to_id forgeable : inter-organisations sinon)
     destinataire = joinables_et_aibot.find_by(slug: params[:to_user_slug])
     return if destinataire.nil?
+
+    authorize :messagerie, :aibbo? if destinataire.is_aibot?
 
     message = Message.create!(message: params[:message], from_id: current_user.id, to_id: destinataire.id)
     

@@ -8,6 +8,12 @@
         <%= embedded_svg "icons/smart_toy.svg", class: "w-6 h-6 fill-current" %>
         <span class="hidden md:block">Importation des conventions</span>
       <% end %>
+    <% elsif current_user.manager_or_admin? && !current_user.super_admin? %>
+      <%= link_to analyses_conventions_path, class: "btn btn-outline btn-warning btn-md rounded flex items-center justify-center gap-2 text-sm font-bold",
+            title: "Importation de conventions en masse (Premium 👑)" do %>
+        <%= embedded_svg "icons/smart_toy.svg", class: "w-6 h-6 fill-current" %>
+        <span class="hidden md:block">Importation des conventions (Premium 👑)</span>
+      <% end %>
     <% end %>
     <% if policy(Convention).new? %>
       <%= link_to new_convention_path,

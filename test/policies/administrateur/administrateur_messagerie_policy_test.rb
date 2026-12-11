@@ -9,6 +9,7 @@ class AdministrateurMessageriePolicyTest < ActionDispatch::IntegrationTest
     interlocuteur = users(:bond)
 
     @policy = MessageriePolicy.new(administrateur, interlocuteur)
+    @policy_aibbo = MessageriePolicy.new(administrateur, users(:AIBBO))
     @policy_annonces_service = MessageriePolicy.new(administrateur, services(:technique))
     @policy_annonces_service_non_rattaché = MessageriePolicy.new(administrateur, services(:secretariat))
     @policy_annonces_générales = MessageriePolicy.new(administrateur, organisations(:mairie_paris))
@@ -22,6 +23,10 @@ class AdministrateurMessageriePolicyTest < ActionDispatch::IntegrationTest
     assert @policy.send_message?
     assert @policy.search_contact?
     assert @policy.mark_as_read?
+  end
+
+  test 'accès interdit pour un administrateur sur une conversation avec AÏBBO (critique)' do
+    refute @policy_aibbo.aibbo?
   end
 
   # ==================== TESTS CRITIQUES ====================

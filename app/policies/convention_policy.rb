@@ -46,7 +46,7 @@ class ConventionPolicy < ApplicationPolicy
   end
 
   def analyser?
-    manager_or_admin?
+    manager_or_admin? && user.super_admin?
   end
 
   def analyses?
@@ -66,6 +66,6 @@ class ConventionPolicy < ApplicationPolicy
 
   # Le déposant d'une analyse, ou un administrateur de son organisation.
   def analyste?
-    user.present? && (record.deposant == user || (administrateur? && record.organisation_du_deposant == user.organisation))
+    user&.super_admin? && (record.deposant == user || (administrateur? && record.organisation_du_deposant == user.organisation))
   end
 end

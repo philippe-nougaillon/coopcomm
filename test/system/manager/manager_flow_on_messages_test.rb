@@ -2,12 +2,15 @@
 
 require 'application_system_test_case'
 require_relative '../../support/compte_aibbo'
+require_relative '../../support/premium_access'
 
 class ManagerFlowOnMessagesTest < ApplicationSystemTestCase
   include CompteAibbo
+  include PremiumAccess
   include ActiveJob::TestHelper
 
   setup do
+    grant_premium(users(:hidalgo))
     login(users(:hidalgo))
   end
 

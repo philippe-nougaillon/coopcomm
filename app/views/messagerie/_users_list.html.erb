@@ -8,7 +8,11 @@
           <%= image_tag "aibot.png" %>
         </div>
       </div>        
-      <span><%= truncate(aibot.nom_prénom, length: 25) %></span>
+      <% if policy(:messagerie).aibbo? %>
+        <span><%= truncate(aibot.nom_prénom, length: 25) %></span>
+      <% else %>
+        <span class="text-warning font-bold"><%= truncate(aibot.nom_prénom, length: 25) %> (Premium 👑)</span>
+      <% end %>
     </div>
   </div>
 <% end %>

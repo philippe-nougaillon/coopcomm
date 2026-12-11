@@ -2,11 +2,14 @@
 
 require 'test_helper'
 require_relative '../support/compte_aibbo'
+require_relative '../support/premium_access'
 
 class NiveauDeReflexionAibboTest < ActionDispatch::IntegrationTest
   include CompteAibbo
+  include PremiumAccess
 
   setup do
+    grant_premium(users(:administrateur_paris))
     sign_in users(:administrateur_paris)
   end
 

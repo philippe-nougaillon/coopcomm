@@ -2,15 +2,18 @@
 
 require 'test_helper'
 require_relative '../support/compte_aibbo'
+require_relative '../support/premium_access'
 
 class MessagerieControllerTest < ActionDispatch::IntegrationTest
   include CompteAibbo
+  include PremiumAccess
 
   setup do
     @current_user = users(:hidalgo)
 
     @interlocutor_user = users(:bond)
 
+    grant_premium(@current_user)
     sign_in @current_user
   end
 
@@ -91,6 +94,21 @@ class MessagerieControllerTest < ActionDispatch::IntegrationTest
 
     assert_equal [users(:martin_technique_paris), users(:agent_whatsapp), users(:électricité)],
                  assigns(:users).select(&:agent?).last(3)
+  end
+
+  test 'le contact AÏBBO est proposé sans mention premium à un compte premium' do
+    get messagerie_url
+
+    assert_dom 'a[href=?]', messagerie_conversation_path(users(:AIBBO).slug), text: /AÏBBO/
+    assert_dom 'a[href=?]', messagerie_conversation_path(users(:AIBBO).slug), text: /Premium/, count: 0
+  end
+
+  test 'le contact AÏBBO est marqué premium pour un compte sans accès premium' do
+    revoke_premium
+
+    get messagerie_url
+
+    assert_dom 'a[href=?]', messagerie_conversation_path(users(:AIBBO).slug), text: /AÏBBO.*\(Premium 👑\)/m
   end
 
   # ==================== TESTS CRITIQUES ====================
@@ -278,6 +296,17 @@ class MessagerieControllerTest < ActionDispatch::IntegrationTest
     assert_empty assigns(:messages)
   end
 
+  test 'une conversation avec AÏBBO est refusée à un compte sans accès premium, sans message d’accueil (critique)' do
+    revoke_premium
+
+    assert_no_difference('Message.count') do
+      get messagerie_conversation_url(users(:AIBBO).slug)
+    end
+
+    assert_redirected_to root_path
+    assert_equal "Vous n'êtes pas autorisé à effectuer cette action.", flash[:alert]
+  end
+
   # ==================== /TESTS CRITIQUES ====================
 
   test 'les messages non lus de la conversation ouverte ne comptent ni dans la pastille de la messagerie ni sur leur contact' do
@@ -333,6 +362,16 @@ class MessagerieControllerTest < ActionDispatch::IntegrationTest
         message: 'fuite ?',
         to_user_slug: users(:manager_marseille).slug
       }
+    end
+  end
+
+  test 'un message envoyé à AÏBBO par un compte sans accès premium n’est ni créé ni transmis (critique)' do
+    revoke_premium
+
+    assert_no_difference('Message.count') do
+      assert_no_enqueued_jobs only: RepondreAibboJob do
+        post messagerie_send_message_url, params: { message: 'Combien d’interventions ?', to_user_slug: users(:AIBBO).slug }
+      end
     end
   end
 

@@ -2,13 +2,16 @@
 
 require 'application_system_test_case'
 require_relative '../../support/faux_modele'
+require_relative '../../support/premium_access'
 
 class AdminFlowOnConventionsTest < ApplicationSystemTestCase
   include FauxModele
+  include PremiumAccess
 
   setup do
     brancher_faux_modele
     @admin = users(:administrateur_paris)
+    grant_premium(@admin)
     login(@admin)
     fermer_notification
   end

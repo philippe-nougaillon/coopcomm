@@ -159,7 +159,7 @@ class TrisTest < ActionDispatch::IntegrationTest
   end
 
   test 'un second tableau du même modèle porte son propre tri par défaut, sans changer celui du premier' do
-    sign_in users(:administrateur_paris)
+    sign_in users(:philippe_super_admin)
     plus_ancienne_mise_a_jour_recente = conventions(:analyse_sur_un_service_hors_de_l_adherent)
     plus_ancienne_mise_a_jour_recente.update!(mémo: 'Relue')
 
@@ -209,7 +209,7 @@ class TrisTest < ActionDispatch::IntegrationTest
       ['conventions', ConventionsController, 'Convention', users(:hidalgo), conventions_path],
       ['activité d\'une convention', ConventionsController, 'Audited::Audit', users(:hidalgo),
        convention_path(conventions(:convention_paris))],
-      ['analyses de conventions', ConventionsController, 'Convention', users(:hidalgo), analyses_conventions_path],
+      ['analyses de conventions', ConventionsController, 'Convention', users(:philippe_super_admin), analyses_conventions_path],
       ['notifications', MailLogsController, 'MailLog', users(:hidalgo), mail_logs_path],
       ['newsletters', NewslettersController, 'BrevoNewsletter', users(:philippe_super_admin), newsletters_path],
       ['CRM adhérent : devis', AdherentCrmController, 'Cotation', users(:weil), adherent_crm_path],

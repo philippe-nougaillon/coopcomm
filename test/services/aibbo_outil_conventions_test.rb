@@ -2,13 +2,16 @@
 
 require 'test_helper'
 require_relative '../support/faux_modele'
+require_relative '../support/premium_access'
 
 class AibboOutilConventionsTest < ActiveSupport::TestCase
   include FauxModele
+  include PremiumAccess
 
   setup do
     brancher_faux_modele
     @manager = users(:hidalgo)
+    grant_premium(@manager, users(:administrateur_paris))
   end
 
   teardown do

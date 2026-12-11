@@ -25,22 +25,26 @@ class AdministrateurConventionPolicyTest < ActionDispatch::IntegrationTest
     assert @policy.edit?
     assert @policy.update?
     assert @policy.pdf?
-    assert @policy.analyser?
-    assert @policy.analyses?
   end
 
-  test 'accès autorisé pour un administrateur sur une analyse déposée dans son organisation' do
-    assert @policy_analyse.show?
-    assert @policy_analyse.edit?
-    assert @policy_analyse.update?
-    assert @policy_analyse.destroy?
-    assert @policy_analyse.relancer?
-    assert @policy_analyse.valider?
+  # ==================== TESTS CRITIQUES ====================
+  # L'analyse par l'IA coûte à chaque document : elle est réservée au super-administrateur.
+  test 'accès interdit pour un administrateur sur une convention de son organisation (critique)' do
+    refute @policy.analyser?
+    refute @policy.analyses?
   end
 
-  test 'accès interdit pour un administrateur sur une analyse déposée dans son organisation' do
+  test 'accès interdit pour un administrateur sur une analyse déposée dans son organisation (critique)' do
+    refute @policy_analyse.show?
+    refute @policy_analyse.edit?
+    refute @policy_analyse.update?
+    refute @policy_analyse.destroy?
     refute @policy_analyse.pdf?
+    refute @policy_analyse.relancer?
+    refute @policy_analyse.valider?
   end
+
+  # ==================== /TESTS CRITIQUES ====================
 
   test "accès interdit pour un administrateur sur une convention d'une autre organisation" do
     refute @policy_autre_org.show?

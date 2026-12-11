@@ -4,15 +4,18 @@ require 'test_helper'
 require_relative '../support/faux_modele'
 require_relative '../support/faux_ovh'
 require_relative '../support/fabrique_pdf'
+require_relative '../support/premium_access'
 
 class AnalyseDeConventionsTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
   include FauxModele
   include FauxOvh
   include FabriquePdf
+  include PremiumAccess
 
   setup do
     brancher_faux_modele
+    grant_premium(users(:administrateur_paris))
     sign_in users(:administrateur_paris)
   end
 
