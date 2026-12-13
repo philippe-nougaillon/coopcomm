@@ -11,7 +11,7 @@ class BrevoNewsletterTest < ActiveSupport::TestCase
   # utilisateur : aucune défaillance de Brevo ne doit remonter jusqu'à eux.
 
   test 'une API Brevo injoignable ne lève pas d’exception (critique)' do
-    stub_request(:any, /api.brevo.com/).to_timeout
+    stub_request(:any, /api\.brevo\.com/).to_timeout
 
     assert_not BrevoNewsletter.subscribe('jeanne.dupont@exemple.fr')
     assert_not BrevoNewsletter.unsubscribe('jeanne.dupont@exemple.fr')
@@ -21,7 +21,7 @@ class BrevoNewsletterTest < ActiveSupport::TestCase
   end
 
   test 'une réponse en erreur de Brevo ne lève pas d’exception (critique)' do
-    stub_request(:any, /api.brevo.com/).to_return(status: 500, body: 'boom')
+    stub_request(:any, /api\.brevo\.com/).to_return(status: 500, body: 'boom')
 
     assert_not BrevoNewsletter.subscribe('jeanne.dupont@exemple.fr')
     assert_not BrevoNewsletter.unsubscribe('jeanne.dupont@exemple.fr')
@@ -31,7 +31,7 @@ class BrevoNewsletterTest < ActiveSupport::TestCase
   end
 
   test 'un corps de réponse illisible de Brevo ne lève pas d’exception (critique)' do
-    stub_request(:any, /api.brevo.com/).to_return(status: 200, body: 'pas du json')
+    stub_request(:any, /api\.brevo\.com/).to_return(status: 200, body: 'pas du json')
 
     assert_nil BrevoNewsletter.subscribed?('jeanne.dupont@exemple.fr')
     assert_nil BrevoNewsletter.subscribers
@@ -39,7 +39,7 @@ class BrevoNewsletterTest < ActiveSupport::TestCase
   end
 
   test 'une clé d’API refusée par Brevo ne lève pas d’exception (critique)' do
-    stub_request(:any, /api.brevo.com/).to_return(status: 401, body: '{"code":"unauthorized","message":"Key not found"}')
+    stub_request(:any, /api\.brevo\.com/).to_return(status: 401, body: '{"code":"unauthorized","message":"Key not found"}')
 
     assert_not BrevoNewsletter.subscribe('jeanne.dupont@exemple.fr')
     assert_not BrevoNewsletter.unsubscribe('jeanne.dupont@exemple.fr')
@@ -73,7 +73,7 @@ class BrevoNewsletterTest < ActiveSupport::TestCase
     assert_not BrevoNewsletter.unsubscribe('jeanne.dupont@exemple.fr')
     assert_nil BrevoNewsletter.subscribed?('jeanne.dupont@exemple.fr')
     assert_nil BrevoNewsletter.subscribers
-    assert_not_requested :any, /api.brevo.com/
+    assert_not_requested :any, /api\.brevo\.com/
   end
 
   test 'une adresse est ajoutée à la liste de Brevo, en minuscules et sans espace autour' do

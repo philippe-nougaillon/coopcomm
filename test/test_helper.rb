@@ -85,7 +85,7 @@ module ActiveSupport
       WebMock.disable_net_connect!(allow_localhost: true)
 
       # WebMock intercepte les appels à l'API météo.
-      stub_request(:get, /api.meteo-concept.com/)
+      stub_request(:get, /api\.meteo-concept\.com/)
         .to_return(
           status: 200,
           body: File.read('test/fixtures/files/responseMeteoConcept.json'),
@@ -96,7 +96,7 @@ module ActiveSupport
         )
 
       # Simule les données pour l'API de Google routes
-      stub_request(:post, /routes.googleapis.com/)
+      stub_request(:post, /routes\.googleapis\.com/)
         .to_return(
           status: 200,
           body: File.read('test/fixtures/files/responseRoutesInfos.json'),

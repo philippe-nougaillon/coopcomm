@@ -10,26 +10,26 @@ class MeteoConceptConnexionTest < ActiveSupport::TestCase
   # défaillance de l'API tierce ne doit remonter jusqu'à l'utilisateur.
 
   test "une API injoignable ne lève pas d'exception" do
-    stub_request(:get, /api.meteo-concept.com/).to_timeout
+    stub_request(:get, /api\.meteo-concept\.com/).to_timeout
 
     assert_nil MeteoConceptConnexion.new.fetch_response
   end
 
   test "une réponse en erreur ne lève pas d'exception" do
-    stub_request(:get, /api.meteo-concept.com/).to_return(status: 500, body: 'boom')
+    stub_request(:get, /api\.meteo-concept\.com/).to_return(status: 500, body: 'boom')
 
     assert_nil MeteoConceptConnexion.new.fetch_response
   end
 
   test "un corps de réponse illisible ne lève pas d'exception" do
-    stub_request(:get, /api.meteo-concept.com/)
+    stub_request(:get, /api\.meteo-concept\.com/)
       .to_return(status: 200, body: 'pas du json', headers: { 'Content-Type' => 'application/json' })
 
     assert_nil MeteoConceptConnexion.new.fetch_response
   end
 
   test 'une réponse non autorisée ne lève pas d’exception' do
-    stub_request(:get, /api.meteo-concept.com/).to_return(status: 401, body: '{}')
+    stub_request(:get, /api\.meteo-concept\.com/).to_return(status: 401, body: '{}')
 
     assert_nil MeteoConceptConnexion.new.fetch_response
   end
@@ -46,7 +46,7 @@ class MeteoConceptConnexionTest < ActiveSupport::TestCase
 
   test "la date de la réponse est conservée dans last_fetched_at" do
     date_http = Time.utc(2026, 7, 1, 12, 0, 0).httpdate
-    stub_request(:get, /api.meteo-concept.com/)
+    stub_request(:get, /api\.meteo-concept\.com/)
       .to_return(status: 200, body: '{"forecast":[]}',
                  headers: { 'Content-Type' => 'application/json', 'Date' => date_http })
 
@@ -58,7 +58,7 @@ class MeteoConceptConnexionTest < ActiveSupport::TestCase
       MeteoConceptConnexion.new.fetch_response
     end
 
-    assert_requested(:get, /api.meteo-concept.com/,
+    assert_requested(:get, /api\.meteo-concept\.com/,
                      headers: { 'Authorization' => 'Bearer cle-de-test' })
   end
 
@@ -74,18 +74,18 @@ class MeteoConceptConnexionTest < ActiveSupport::TestCase
       MeteoConceptConnexion.call
     end
 
-    assert_requested(:get, /api.meteo-concept.com/, times: 1)
+    assert_requested(:get, /api\.meteo-concept\.com/, times: 1)
   end
 
   test "un échec de l'API n'est pas mis en cache" do
-    stub_request(:get, /api.meteo-concept.com/).to_return(status: 500, body: 'boom')
+    stub_request(:get, /api\.meteo-concept\.com/).to_return(status: 500, body: 'boom')
 
     avec_cache_en_memoire do
       MeteoConceptConnexion.call
       MeteoConceptConnexion.call
     end
 
-    assert_requested(:get, /api.meteo-concept.com/, times: 2)
+    assert_requested(:get, /api\.meteo-concept\.com/, times: 2)
   end
 
   test 'le résultat mémoïsé est bien la réponse de l’API' do

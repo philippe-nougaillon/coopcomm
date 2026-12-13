@@ -714,7 +714,7 @@ class InterventionTest < ActiveSupport::TestCase
   # Le stub global de test_helper renvoie la sortie du service, pas le corps de l'API Google :
   # il ne porte aucune route exploitable par FetchRoutesInfos.
   def simuler_route_google
-    stub_request(:post, /routes.googleapis.com/)
+    stub_request(:post, /routes\.googleapis\.com/)
       .to_return(status: 200, body: file_fixture('responseGoogleRoutes.json').read,
                  headers: { 'Content-Type' => 'application/json' })
   end

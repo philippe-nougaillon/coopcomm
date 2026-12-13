@@ -40,11 +40,11 @@ module Triable
   end
 
   def sort_column
-    colonne_triable?(params[:column]) ? params[:column] : nil
+    tris.values.flat_map { |tri| tri[:colonnes].keys }.find { |column| column == params[:column] }
   end
 
   def sort_direction
-    SENS.include?(params[:direction]) ? params[:direction] : 'asc'
+    SENS.find { |direction| direction == params[:direction] } || 'asc'
   end
 
   def colonne_triable?(colonne)

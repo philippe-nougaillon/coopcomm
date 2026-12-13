@@ -50,7 +50,7 @@ class ApplicationController < ActionController::Base
   end
 
   def pagy_wrong_page
-    redirect_to(request.referrer || request.path || root_path)
+    redirect_back_or_to(url_for(only_path: true))
   end
 
   def set_users_tags

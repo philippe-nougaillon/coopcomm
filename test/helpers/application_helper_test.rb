@@ -163,6 +163,6 @@ class ApplicationHelperTest < ActionView::TestCase
     self.sort_column = 'users.nom'
     self.sort_direction = 'asc'
 
-    assert_no_match(/<script>/, sort_link('users.nom', '<script>alert(1)</script>'))
+    assert_no_match '<script>', sort_link('users.nom', '<script>alert(1)</script>')
   end
 end

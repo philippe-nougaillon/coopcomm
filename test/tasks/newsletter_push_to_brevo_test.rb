@@ -56,6 +56,6 @@ class NewsletterPushToBrevoTest < ActiveSupport::TestCase
     end
 
     assert_match(/BREVO_API_KEY ou BREVO_LIST_ID manque/, errors)
-    assert_not_requested :any, /api.brevo.com/
+    assert_not_requested :any, /api\.brevo\.com/
   end
 end

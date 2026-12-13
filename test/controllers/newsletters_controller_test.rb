@@ -70,7 +70,7 @@ class NewslettersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_match(/inscription n’a pas abouti/i, response.body)
-    assert_not_requested :any, /api.brevo.com/
+    assert_not_requested :any, /api\.brevo\.com/
   end
 
   test 'une inscription à la newsletter sans adresse renvoie à la page d’accueil' do
@@ -83,6 +83,6 @@ class NewslettersControllerTest < ActionDispatch::IntegrationTest
     get new_newsletter_url(email: ' ')
 
     assert_redirected_to root_url
-    assert_not_requested :any, /api.brevo.com/
+    assert_not_requested :any, /api\.brevo\.com/
   end
 end

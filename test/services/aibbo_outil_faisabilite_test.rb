@@ -68,7 +68,7 @@ class AibboOutilFaisabiliteTest < ActiveSupport::TestCase
   end
 
   test 'une météo en panne ne prive pas l’utilisateur du reste de la réponse (critique)' do
-    stub_request(:get, /api.meteo-concept.com/).to_timeout
+    stub_request(:get, /api\.meteo-concept\.com/).to_timeout
 
     jeudi = Aibbo::OutilFaisabilite.new(@manager).call(du: '2024-04-18', au: '2024-04-18', service: 'technique')[:jours].first
 

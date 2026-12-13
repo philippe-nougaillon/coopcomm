@@ -327,6 +327,14 @@ class AdherentCrmControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
+  test 'une page hors bornes ouverte depuis un autre site ramène à la liste' do
+    sign_in users(:weil)
+
+    get adherent_crm_url(page: 999), headers: { 'Referer' => 'https://autre-site.exemple/annuaire' }
+
+    assert_redirected_to adherent_crm_url
+  end
+
   test 'le dernier mail log de chaque cotation est exposé à la vue' do
     cotation = cotations(:cotation_secretariat)
     creer_mail_log(cotation, 'ancien@example.com', 2.days.ago)

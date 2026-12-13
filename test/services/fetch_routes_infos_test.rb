@@ -40,7 +40,7 @@ class FetchRoutesInfosTest < ActiveSupport::TestCase
       FetchRoutesInfos.call(DEPART, ARRIVEE)
     end
 
-    assert_requested(:post, /routes.googleapis.com/,
+    assert_requested(:post, /routes\.googleapis\.com/,
                      headers: { 'X-Goog-Api-Key' => 'cle-google-de-test' })
   end
 
@@ -201,7 +201,7 @@ class FetchRoutesInfosTest < ActiveSupport::TestCase
   end
 
   def stub_google(corps)
-    stub_request(:post, /routes.googleapis.com/)
+    stub_request(:post, /routes\.googleapis\.com/)
       .to_return(status: 200, body: corps.to_json, headers: { 'Content-Type' => 'application/json' })
   end
 

@@ -58,6 +58,18 @@ class CopiesWikiControllerTest < ActionDispatch::IntegrationTest
     assert_match 'Document', response.parsed_body['erreur']
   end
 
+  test 'une page reçue est créée lorsque la protection CSRF est active' do
+    ActionController::Base.allow_forgery_protection = true
+
+    assert_difference('WikiPage.count') do
+      post copies_wiki_index_url, params: copie(auteur: @super_admin.email), headers: EN_TÊTES
+    end
+
+    assert_response :created
+  ensure
+    ActionController::Base.allow_forgery_protection = false
+  end
+
   # ==================== TESTS CRITIQUES ====================
   # Le jeton partagé est la seule barrière entre une instance et le reste d'Internet :
   # sans lui, n'importe qui publierait sur le wiki ou lirait la liste des super_admin.

@@ -78,6 +78,18 @@ class TwilioControllerTest < ActionDispatch::IntegrationTest
     assert_response :forbidden
   end
 
+  test 'une intervention est créée lorsque la protection CSRF est active' do
+    ActionController::Base.allow_forgery_protection = true
+
+    assert_difference('Intervention.count', 1) do
+      post_signé('From' => @agent.téléphone, 'Body' => "Réparation fuite d'eau")
+    end
+
+    assert_response :success
+  ensure
+    ActionController::Base.allow_forgery_protection = false
+  end
+
   private
 
   # Reproduit la signature HMAC-SHA1 que Twilio joint à chaque webhook

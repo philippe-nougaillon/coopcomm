@@ -79,7 +79,7 @@ class AuditsHelperTest < ActionView::TestCase
   test 'le commentaire est échappé (il peut contenir un paramètre de requête)' do
     html = audit_details(audit(comment: 'Photo n°<script>alert(1)</script> supprimée'), nil)
 
-    assert_no_match(/<script>/, html)
+    assert_no_match '<script>', html
     assert_match 'alert(1)', html
   end
 
@@ -426,7 +426,7 @@ class AuditsHelperTest < ActionView::TestCase
   test 'une valeur contenant du HTML est échappée' do
     html = audit_details(audit(changes: { 'description' => ['Tonte', '<script>alert(1)</script>'] }), nil)
 
-    assert_no_match(/<script>/, html)
+    assert_no_match '<script>', html
   end
 
   # ==================== BLOC E — liste des changements ====================

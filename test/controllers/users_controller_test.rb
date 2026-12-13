@@ -157,7 +157,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_dom 'a[href^=?][data-turbo-method=delete]', '/newsletters', count: 0
-    assert_not_requested :any, /api.brevo.com/
+    assert_not_requested :any, /api\.brevo\.com/
   end
 
   test 'la fiche de l’utilisateur connecté qui n’est pas abonné à la newsletter ne propose pas de s’en désinscrire' do
