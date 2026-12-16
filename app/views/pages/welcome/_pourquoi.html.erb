@@ -68,5 +68,30 @@
       </div>
     </div>
 
+
+
+    <div id="brochure" class="bg-[#F4EFE6] mt-10 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-white ">BROCHURE PRODUIT PDF</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900">
+              Téléchargez la fiche complète CoopComm à partager en conseil ou commission
+            </h3>
+            <p class="text-sm text-slate-600">
+              Les 6 engagements de souveraineté, le cycle d’intervention & QR code, la refacturation M57, le moteur prédictif français 
+              <strong>aïbbo</strong> et les bénéfices par acteur.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0 justify-center">  
+            <%= link_to "Feuilleter l’aperçu", "#brochure",
+                class: "#{PagesHelper::BUTTON_BASE} w-72 sm:inline-block bg-[#db2767] text-white shadow-md text-center
+                        transition-all duration-200
+                        hover:bg-[#db2767]/10 hover:border-[#db2767] hover:text-[#db2767] hover:-translate-y-0.5" %>
+          </div>
+        </div>
+      </div>
+
   </div>
 </section>
