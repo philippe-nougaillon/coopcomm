@@ -1,86 +1,3 @@
-<section id="fetes-aibbo" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      <div class="festive-card rounded-2xl p-6 sm:p-8 shadow-xs">
-        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-indigo-200/70">
-          <div class="flex items-center gap-2.5">
-            <span class="text-2xl" aria-hidden="true">🎄</span>
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-coopViolet-700">Surprise de fin d'année CoopComm &amp; Aïbbo</span>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Aïbbo 1-1 — Notre jeu vidéo rétro gratuit</h2>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            id="toggle-festive-btn"
-            aria-expanded="true"
-            aria-controls="festive-content"
-            class="px-3.5 py-1.5 rounded-lg bg-white/90 hover:bg-white text-slate-700 border border-indigo-200 text-xs font-semibold transition cursor-pointer"
-          >
-            Réduire le bloc
-          </button>
-        </div>
-
-        <div id="festive-content" class="pt-6 space-y-6">
-          <div class="grid lg:grid-cols-12 gap-6 items-center">
-            <div class="lg:col-span-8 space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed">
-              <p>
-                Les fêtes de fin d'année approchent à grands pas ! Pour célébrer cette période magique et vous remercier de votre fidélité, nous avons glissé une surprise rétro au pied du sapin : notre jeu vidéo gratuit, Aïbbo 1-1 ! 🕹️🎁
-              </p>
-              <p>
-                Prenez une pause gourmande entre deux chocolats chauds : courez, sautez et récoltez un maximum de pièces à travers le Monde 1-1 pour atteindre la forteresse et battre le record ! Accessible directement depuis votre navigateur (sur ordinateur ou mobile), c’est l'occasion idéale de partager un moment ludique et festif.
-              </p>
-              <div class="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  id="launch-game-btn"
-                  class="px-5 py-3 rounded-xl bg-coopViolet-700 hover:bg-coopViolet-600 text-white font-semibold text-sm shadow-sm transition cursor-pointer"
-                >
-                  👉 Jouez gratuitement dès maintenant ! Cliquez-ici.
-                </button>
-                <a
-                  href="https://philippe-nougaillon.github.io/omarchy-aibbo-1-1-game/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="text-xs sm:text-sm font-semibold text-coopBlue-700 hover:underline"
-                >
-                  Ouvrir dans un nouvel onglet ↗
-                </a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-4">
-              <div class="rounded-xl bg-white/90 border border-indigo-200 p-5 text-center space-y-2">
-                <div class="text-4xl" aria-hidden="true">🕹️🎁🏰</div>
-                <p class="font-bold text-slate-900">Monde 1-1 • Ordinateur &amp; Mobile</p>
-                <p class="text-xs text-slate-600">
-                  Chargement à la demande au clic pour conserver toute la fluidité de votre navigation.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Iframe du jeu chargée uniquement au clic -->
-          <div id="game-container-wrapper" class="hidden rounded-xl overflow-hidden border border-indigo-200 bg-slate-950">
-            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900 text-white text-xs">
-              <span class="font-semibold">Aïbbo 1-1 — Jeu intégré</span>
-              <div class="flex items-center gap-2">
-                <button type="button" id="fullscreen-game-btn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 font-medium cursor-pointer">
-                  Plein écran
-                </button>
-                <button type="button" id="close-game-btn" class="px-2.5 py-1 rounded bg-rose-600/90 hover:bg-rose-600 font-medium cursor-pointer">
-                  Fermer le jeu
-                </button>
-              </div>
-            </div>
-            <div id="game-frame-host" class="w-full aspect-video"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-
-
 <section id="savoir-plus" class="scroll-mt-24 px-6 py-12 lg:px-16 lg:py-20">
   <div class="max-w-6xl mx-auto">
     <div class="relative overflow-hidden bg-[#F4EFE6] rounded-3xl p-6 lg:p-16 shadow-sm">
@@ -105,7 +22,6 @@
                 class: "#{PagesHelper::BUTTON_BASE}  w-full md:inline-block bg-white border border-slate-200
                   hover:bg-[#db2767]/10 hover:border-[#db2767] hover:text-[#db2767] hover:-translate-y-0.5" %>
       </div>
-
     </div>
   </div>
 </section>
