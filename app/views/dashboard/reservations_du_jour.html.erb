@@ -16,7 +16,13 @@
         <tr class="hover:bg-base-200/60">
           <td class="whitespace-nowrap"><%= l(mouvement.date, format: :day) %></td>
           <td><%= link_to mouvement.tool.name, tool_path(mouvement.tool), class: 'link link-hover font-medium' %></td>
-          <td class="whitespace-nowrap"><%= mouvement.user.nom_prénom %></td>
+          <td class="whitespace-nowrap">
+            <% if mouvement.user %>
+              <%= mouvement.user.nom_prénom %>
+            <% else %>
+              <span class="text-base-content/40"><%= DashboardController::LIBELLE_AGENT_DESACTIVE %></span>
+            <% end %>
+          </td>
           <td>
             <% if mouvement.intervention %>
               <%= link_to mouvement.intervention.description, intervention_path(mouvement.intervention), class: 'link link-hover' %>

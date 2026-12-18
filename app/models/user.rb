@@ -78,6 +78,8 @@ class User < ApplicationRecord
   validate :must_have_at_least_one_service
   validate :agent_must_have_exactly_one_service, if: -> { rôle == 'agent' }
 
+  after_discard :release_future_reservations
+
   default_scope -> { kept }
   scope :ordered, -> { trié_par(:nom, :prénom) }
 
@@ -394,6 +396,10 @@ class User < ApplicationRecord
     self.id == ENV["UUID_AIBOT"].to_i
   end
 
+  def future_reservations
+    Mouvement.réservé.where(user_id: id).where('date > ?', Date.current)
+  end
+
   # Recherche souple pour AÏBBO : nom, prénom ou les deux, sans tenir compte de la casse ni des accents.
   # Peut retourner plusieurs utilisateurs avec le nom/prénom donné
   def self.search_with_generic_name(texte)
@@ -433,5 +439,9 @@ class User < ApplicationRecord
     return if services_restants.size <= 1
 
     errors.add(:services, 'ne doit comporter qu\'un seul service pour un agent')
+  end
+
+  def release_future_reservations
+    future_reservations.destroy_all
   end
 end
