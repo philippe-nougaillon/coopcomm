@@ -557,6 +557,20 @@ class DashboardDonneesTest < ActionDispatch::IntegrationTest
     assert_empty assigns(:mouvements)
   end
 
+  test 'une réservation d’un compte désactivé est attribuée à un utilisateur désactivé, sans son nom' do
+    reserve(tools(:tondeuse), Date.new(2023, 1, 2), users(:agent_discarded_paris))
+    sign_in users(:hidalgo)
+
+    get dashboard_reservations_du_jour_url(du: '2023-01-02', au: '2023-01-02')
+
+    assert_response :success
+    assert_dom 'tbody tr', count: 1 do
+      assert_dom 'td', text: tools(:tondeuse).name
+      assert_dom 'td', text: DashboardController::LIBELLE_AGENT_DESACTIVE
+    end
+    assert_no_match users(:agent_discarded_paris).nom, response.body
+  end
+
   # ==================== TESTS CRITIQUES ====================
   # Le temps de la tuile Interventions est borné aux services, et pour un adhérent à ses interventions.
   test 'le temps d’un mois d’un manager est le temps réel de ses services, plus la durée prévue par agent des interventions nouvelles (critique)' do
