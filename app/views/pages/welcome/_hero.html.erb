@@ -73,13 +73,13 @@
   </div>
 
   <div class="px-6 lg:px-16 bg-[linear-gradient(var(--color-blue-200)_50%,white_50%)] flex flex-col items-center reveal delay-2">
-      <%= video_tag "/videocc.mp4",
-          controls: true,
-          class: "w-full max-w-5xl mx-auto rounded-2xl shadow-2xl",
-          preload: "none",
-          controlsList: "nodownload",
-          oncontextmenu: "return false;",
-          poster: "/posterVideoCoopcomm.jpeg" %>
+    <%= video_tag "/videocc.mp4",
+        controls: true,
+        playsinline: true,
+        preload: "none",
+        poster: "/posterVideoCoopcomm.jpeg",
+        controlsList: "nodownload",
+        class: "w-full max-w-5xl mx-auto rounded-2xl shadow-2xl object-cover" %>
   </div>
 </section>
 

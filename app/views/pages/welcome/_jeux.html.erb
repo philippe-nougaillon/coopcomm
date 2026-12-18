@@ -18,7 +18,7 @@
          data-aibbo-game-url-value="<%= game_url %>"
          data-action="turbo:before-cache@document->aibbo-game#quit"
          class="bg-[#F6F2F9] scroll-mt-20 px-6 py-12 lg:px-16 lg:py-20">
-  <div class="relative overflow-hidden max-w-6xl mx-auto rounded-3xl text-white shadow-sm bg-[linear-gradient(#27073D,#3C0F5B_55%,#6A219C)]">
+  <div class="relative overflow-hidden max-w-6xl mx-auto rounded-3xl text-white shadow-sm bg-[linear-gradient(#50B9DF,#6A219C)]">
 
     <div aria-hidden="true" class="fete-neige absolute inset-x-0 top-0 h-44 overflow-hidden pointer-events-none">
       <% 30.times do |i| %>
@@ -29,21 +29,14 @@
       <path d="M0 4<%= "q96 36 192 0" * 6 %>" fill="none" stroke="#A07AC4" stroke-width="2"/>
       <% 24.times do |i| %>
         <% t = [0.14, 0.38, 0.62, 0.86][i % 4] %>
-        <ellipse cx="<%= ((i / 4 + t) * 192).round %>" cy="<%= (14 + 72 * t * (1 - t)).round %>" rx="5.5" ry="8" fill="<%= %w[#50B9DF #E55A80 #FFD166][i % 3] %>"/>
+        <ellipse cx="<%= ((i / 4 + t) * 192).round %>" cy="<%= (14 + 72 * t * (1 - t)).round %>" rx="5.5" ry="8" fill="<%= %w[#E55A80 #159038 #FFD166][i % 3] %>"/>
       <% end %>
     </svg>
 
     <div class="relative px-6 lg:px-12 pt-16 pb-5 flex items-center gap-4 lg:gap-6">
-      <svg aria-hidden="true" viewBox="0 0 256 290" class="shrink-0 w-16 lg:w-20 -my-2">
-        <g transform="translate(0 34)">
-          <rect x="26" y="114" width="22" height="48" rx="10" fill="#A07AC4"/><rect x="208" y="114" width="22" height="48" rx="10" fill="#A07AC4"/>
-          <rect x="40" y="72" width="176" height="136" rx="48" fill="#F2F0F6"/><rect x="60" y="92" width="136" height="96" rx="30" fill="#27073D"/>
-          <ellipse cx="102" cy="132" rx="12" ry="18" fill="#50B9DF"/><ellipse cx="154" cy="132" rx="12" ry="18" fill="#50B9DF"/>
-          <path d="M100 158Q128 182 156 158" fill="none" stroke="#50B9DF" stroke-width="10" stroke-linecap="round"/>
-        </g>
-        <path d="M50 104C58 44 104 6 160 14c40 6 62 34 66 66-18-16-34-18-46-12 14 10 24 22 27 36z" fill="#D92666"/>
-        <rect x="38" y="94" width="180" height="30" rx="15" fill="#fff"/><circle cx="226" cy="86" r="17" fill="#fff"/>
-      </svg>
+      <img src="/aibbotnoel.png" alt="Aibbot noel" class="mx-auto h-24" />
+   
+      
       <h2 id="fete-titre" class="flex-1 text-xl sm:text-2xl lg:text-4xl font-bold tracking-tight">Et une surprise sous le sapin!</h2>
       <button type="button" data-aibbo-game-target="toggle" data-action="aibbo-game#toggleContent"
               aria-expanded="true" aria-controls="fete-contenu"

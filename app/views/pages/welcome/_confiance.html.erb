@@ -32,12 +32,13 @@
 
         <div class="lg:col-span-2 bg-white rounded-2xl shadow-lg overflow-hidden flex items-center justify-center border border-slate-200">
           <div class="w-full aspect-video">
-            <video controls playsinline preload="metadata"
-                   poster="<%= image_path("New_logo.png") %>"
-                   class="w-full h-full object-contain">
-              <source src="/aikkucoopcomm.mp4" type="video/mp4">
-              Votre navigateur ne prend pas en charge la lecture de vidéos.
-            </video>
+            <%= video_tag "/aikkucoopcomm.mp4",
+                controls: true,
+                playsinline: true,
+                preload: "metadata",
+                poster: image_path("/mad_moselle_poster.jpeg"),
+                controlsList: "nodownload",
+                class: "w-full h-full object-cover" %>
           </div>
         </div>
 
