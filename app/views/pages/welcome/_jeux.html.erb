@@ -1,0 +1,93 @@
+<%
+  game_url = "https://philippe-nougaillon.github.io/omarchy-aibbo-1-1-game/"
+  control  = "w-11 h-11 grid place-items-center rounded-full cursor-pointer hover:bg-white/15"
+%>
+
+<style>
+  .fete-neige { mask-image: linear-gradient(#000 45%, transparent); }
+  .fete-neige i { position: absolute; top: -8px; border-radius: 50%; background: #fff; animation: fete-chute linear infinite; }
+  @keyframes fete-chute { to { transform: translateY(190px); } }
+  #jeu:fullscreen, #jeu.plein-ecran { display: flex; flex-direction: column; border-radius: 0; }
+  #jeu:fullscreen #jeu-vue, #jeu.plein-ecran #jeu-vue { flex: 1; min-height: 0; aspect-ratio: auto; }
+  #jeu.plein-ecran { position: fixed; inset: 0; z-index: 1000; } /* iPhone */
+  @media (prefers-reduced-motion: reduce) { .fete-neige { display: none; } }
+</style>
+
+<section id="pause-festive" aria-labelledby="fete-titre"
+         data-controller="aibbo-game"
+         data-aibbo-game-url-value="<%= game_url %>"
+         data-action="turbo:before-cache@document->aibbo-game#quit"
+         class="bg-[#F6F2F9] scroll-mt-20 px-6 py-12 lg:px-16 lg:py-20">
+  <div class="relative overflow-hidden max-w-6xl mx-auto rounded-3xl text-white shadow-sm bg-[linear-gradient(#27073D,#3C0F5B_55%,#6A219C)]">
+
+    <div aria-hidden="true" class="fete-neige absolute inset-x-0 top-0 h-44 overflow-hidden pointer-events-none">
+      <% 30.times do |i| %>
+        <i style="left:<%= (i * 37) % 100 %>%; width:<%= 3 + i % 4 %>px; height:<%= 3 + i % 4 %>px; opacity:<%= 0.4 + (i % 3) * 0.2 %>; animation-duration:<%= 9 + (i * 5) % 9 %>s; animation-delay:-<%= (i * 7) % 18 %>s"></i>
+      <% end %>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 1152 56" class="absolute top-0 left-0 w-[1152px] h-14 max-w-none pointer-events-none">
+      <path d="M0 4<%= "q96 36 192 0" * 6 %>" fill="none" stroke="#A07AC4" stroke-width="2"/>
+      <% 24.times do |i| %>
+        <% t = [0.14, 0.38, 0.62, 0.86][i % 4] %>
+        <ellipse cx="<%= ((i / 4 + t) * 192).round %>" cy="<%= (14 + 72 * t * (1 - t)).round %>" rx="5.5" ry="8" fill="<%= %w[#50B9DF #E55A80 #FFD166][i % 3] %>"/>
+      <% end %>
+    </svg>
+
+    <div class="relative px-6 lg:px-12 pt-16 pb-5 flex items-center gap-4 lg:gap-6">
+      <svg aria-hidden="true" viewBox="0 0 256 290" class="shrink-0 w-16 lg:w-20 -my-2">
+        <g transform="translate(0 34)">
+          <rect x="26" y="114" width="22" height="48" rx="10" fill="#A07AC4"/><rect x="208" y="114" width="22" height="48" rx="10" fill="#A07AC4"/>
+          <rect x="40" y="72" width="176" height="136" rx="48" fill="#F2F0F6"/><rect x="60" y="92" width="136" height="96" rx="30" fill="#27073D"/>
+          <ellipse cx="102" cy="132" rx="12" ry="18" fill="#50B9DF"/><ellipse cx="154" cy="132" rx="12" ry="18" fill="#50B9DF"/>
+          <path d="M100 158Q128 182 156 158" fill="none" stroke="#50B9DF" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <path d="M50 104C58 44 104 6 160 14c40 6 62 34 66 66-18-16-34-18-46-12 14 10 24 22 27 36z" fill="#D92666"/>
+        <rect x="38" y="94" width="180" height="30" rx="15" fill="#fff"/><circle cx="226" cy="86" r="17" fill="#fff"/>
+      </svg>
+      <h2 id="fete-titre" class="flex-1 text-xl sm:text-2xl lg:text-4xl font-bold tracking-tight">Et une surprise sous le sapin!</h2>
+      <button type="button" data-aibbo-game-target="toggle" data-action="aibbo-game#toggleContent"
+              aria-expanded="true" aria-controls="fete-contenu"
+              class="shrink-0 min-h-11 px-4 rounded-full border border-white/40 font-semibold cursor-pointer hover:bg-white/15 transition">Réduire</button>
+    </div>
+
+    <div id="fete-contenu" data-aibbo-game-target="content"
+         class="relative px-6 lg:px-12 pt-3 pb-12 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5 text-base leading-relaxed">
+        <p>Les fêtes de fin d'année approchent à grands pas ! Pour célébrer cette période magique et vous remercier de votre fidélité, nous avons glissé une surprise rétro au pied du sapin : notre jeu vidéo gratuit, Aïbbo 1-1 ! </p>
+        <p>Prenez une pause gourmande entre deux chocolats chauds : courez, sautez et récoltez un maximum de pièces à travers le Monde 1-1 pour atteindre la forteresse et battre le record ! Accessible directement depuis votre navigateur (sur ordinateur ou mobile), c’est l'occasion idéale de partager un moment ludique et festif.</p>
+        <p class="font-bold">👉 Jouez gratuitement dès maintenant ! <%= link_to "Cliquez-ici", game_url, data: { action: "click->aibbo-game#play" }, class: "whitespace-nowrap underline underline-offset-4 decoration-2 hover:text-[#F9AEBC]" %>.</p>
+
+        <div class="flex flex-col items-start gap-2">
+          <%= link_to "Ouvrir le jeu dans un nouvel onglet", game_url, target: "_blank", rel: "noopener",
+                class: "inline-flex items-center min-h-11 font-medium underline underline-offset-4 decoration-white/50 hover:decoration-white" %>
+        </div>
+      </div>
+
+      <div id="jeu" data-aibbo-game-target="game" class="lg:col-span-7 rounded-2xl overflow-hidden bg-[#1a1b26] shadow-2xl ring-4 ring-white/90">
+        <div id="jeu-vue" data-aibbo-game-target="view" class="relative aspect-[16/10] data-[actif=true]:max-sm:aspect-[3/4]">
+          <button type="button" data-action="click->aibbo-game#play" data-aibbo-game-target="poster"
+                  aria-label="Lancer le jeu Aïbbo 1-1" class="group absolute inset-0 w-full h-full cursor-pointer">
+            <img src="/jeuimage.png" alt="" width="1200" height="750" loading="lazy" class="w-full h-full object-cover">
+            <span class="absolute inset-0 grid place-items-center">
+              <span class="grid place-items-center w-16 h-16 md:w-20 md:h-20 rounded-full bg-[#db2767] shadow-xl ring-8 ring-white/40 transition group-hover:bg-[#a8174f] group-hover:scale-105">
+                <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 md:w-10 md:h-10" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </span>
+            </span>
+          </button>
+        </div>
+        <div data-aibbo-game-target="toolbar" hidden class="flex justify-end gap-1 px-2 py-1.5">
+          <button type="button" data-action="aibbo-game#toggleFullscreen"
+                  aria-label="Plein écran" class="<%= control %>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+          <button type="button" data-action="aibbo-game#quit"
+                  aria-label="Quitter le jeu" class="<%= control %>">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="w-5 h-5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+

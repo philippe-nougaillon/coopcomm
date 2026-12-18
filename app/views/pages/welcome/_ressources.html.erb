@@ -1,0 +1,74 @@
+<%
+  documents = [
+    
+    { title: "Fiche produit CoopComm", path: "/Fiche_Produit_Coopcomm.pdf", pages: "2 pages",
+      text: "Les engagements, les fonctionnalités et les bénéfices pour chaque acteur, à joindre à une note ou à une délibération.",
+      download: "Télécharger la brochure (PDF)",
+      image: "/brochurepage.png", image_class: "w-52", circle: "bg-[#47b5db]" },
+    
+    { title: "Pourquoi Coopcomm ?", path: "/Pourquoi_CoopComm.pdf", pages: "12 diapositives",
+      text: "Pourquoi adopter CoopComm ? 12 diapositives à projeter en conseil municipal ou communautaire.",
+      download: "Télécharger la présentation (PDF)",
+      image: "/presentation-apercu.webp", image_class: "w-full", circle: "bg-[#691E9A]" }
+  ]
+
+  icon = lambda do |path|
+    tag.svg(tag.path(d: path), viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2,
+            "stroke-linecap": "round", "stroke-linejoin": "round", class: "w-5 h-5 shrink-0", "aria-hidden": true)
+  end
+  download = "M12 4v11m0 0 4-4m-4 4-4-4M4 20h16"
+  eye      = "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6"
+  cross    = "M6 6l12 12M18 6 6 18"
+
+  button    = "#{PagesHelper::BUTTON_BASE} #{PagesHelper::TAB_FOCUS} px-5! inline-flex items-center justify-center gap-2 text-center cursor-pointer hover:-translate-y-0.5"
+  primary   = "#{button} bg-[#db2767] text-white shadow-md hover:bg-[#a8174f] hover:shadow-xl"
+  secondary = "#{button} bg-white border border-slate-200 hover:bg-[#db2767]/10 hover:border-[#db2767] hover:text-[#db2767]"
+%>
+
+<section id="ressources" class="scroll-mt-16 px-6 py-16 lg:px-16 lg:py-24">
+  <div class="max-w-6xl mx-auto">
+
+    <h2 class="text-3xl lg:text-5xl font-bold tracking-tight text-center md:text-left">Préparez votre conseil</h2>
+    <p class="mt-4 text-lg text-black/70 max-w-2xl text-center md:text-left">Deux supports à partager avec vos élus et vos services.</p>
+
+    <div class="mt-10 flex flex-col md:flex-row gap-6">
+      <% documents.each do |doc| %>
+        <% file = Rails.public_path.join(doc[:path].delete_prefix("/")) %>
+
+        <article data-controller="viewer" class="md:flex-1 relative overflow-hidden rounded-3xl border-2 border-black/10 bg-white p-6 lg:p-8 shadow-sm flex flex-col">
+          <span aria-hidden="true" class="absolute -top-16 -right-16 w-72 h-72 rounded-full <%= doc[:circle] %>"></span>
+
+          <button type="button" data-action="viewer#openDialog" aria-label="Aperçu : <%= doc[:title] %>"
+                  class="relative self-center cursor-pointer transition hover:-translate-y-1 <%= PagesHelper::TAB_FOCUS %>">
+            <img src="<%= doc[:image] %>" alt="" loading="lazy" class="h-auto rounded-md shadow-xl ring-1 ring-black/10 <%= doc[:image_class] %>">
+          </button>
+
+          <div class="relative mt-8 flex-1">
+            <h3 class="text-2xl font-semibold"><%= doc[:title] %></h3>
+            <p class="mt-3 text-black/80 leading-relaxed"><%= doc[:text] %></p>
+            <p class="mt-3 text-sm text-black/70"><%= ["PDF", doc[:pages], (number_to_human_size(file.size) if file.exist?)].compact.join(", ") %></p>
+          </div>
+
+          <div class="relative mt-6 flex flex-col gap-3">
+            <%= link_to doc[:path], download: "#{doc[:title].parameterize}.pdf", class: primary do %>
+              <%= icon.call(download) %><%= doc[:download] %>
+            <% end %>
+            <button type="button" data-action="viewer#openDialog" class="<%= secondary %>"><%= icon.call(eye) %>Aperçu</button>
+          </div>
+
+          <dialog data-viewer-target="dialog" data-action="click->viewer#backdrop" aria-label="<%= doc[:title] %>"
+                  class="m-auto w-[min(920px,calc(100vw-1.5rem))] max-w-none h-[92dvh] max-h-none rounded-3xl bg-white text-black shadow-2xl overflow-hidden backdrop:bg-aikku-violet-800/65">
+            <div class="h-full flex flex-col">
+              <div class="flex items-center justify-between pl-5 pr-3 py-2">
+                <p class="text-lg font-bold"><%= doc[:title] %></p>
+                <button type="button" data-action="viewer#closeDialog" aria-label="Fermer l'aperçu" class="w-11 h-11 grid place-items-center rounded-full cursor-pointer hover:bg-slate-100"><%= icon.call(cross) %></button>
+              </div>
+              <iframe src="<%= doc[:path] %>" title="<%= doc[:title] %>" loading="lazy" class="flex-1 w-full"></iframe>
+            </div>
+          </dialog>
+        </article>
+      <% end %>
+    </div>
+
+  </div>
+</section>
