@@ -178,6 +178,27 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_dom 'a[href^=?][data-turbo-method=delete]', '/newsletters', count: 0
   end
 
+  test 'la modale de désactivation annonce le nombre de réservations de matériel à venir qui seront libérées' do
+    travel_to Time.zone.local(2023, 6, 15, 12)
+    Mouvement.create!(tool: tools(:tondeuse), user: @user, date: Date.new(2023, 6, 16), état: :réservé)
+    Mouvement.create!(tool: tools(:rateau), user: @user, date: Date.new(2023, 6, 20), état: :réservé)
+    Mouvement.create!(tool: tools(:rateau), user: @user, date: Date.new(2023, 6, 15), état: :réservé)
+
+    get user_url(@user)
+
+    assert_response :success
+    assert_dom '#delete_user_modal p', text: /2 réservations de matériel à venir seront libérées/
+  end
+
+  test 'la modale de désactivation d’un compte sans réservation de matériel à venir n’annonce aucune libération' do
+    travel_to Time.zone.local(2023, 6, 15, 12)
+
+    get user_url(@user)
+
+    assert_response :success
+    assert_dom '#delete_user_modal p', text: /matériel/, count: 0
+  end
+
   test 'la liste des services du formulaire de création ne propose aucune option vide' do
     get admin_create_new_user_url
 

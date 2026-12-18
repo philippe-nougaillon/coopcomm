@@ -232,6 +232,31 @@ class UserTest < ActiveSupport::TestCase
 
   # ==================== /TESTS CRITIQUES ====================
 
+  test 'la désactivation d’un compte libère ses réservations de matériel à venir, pas celles du jour ni les passées' do
+    travel_to Time.zone.local(2023, 6, 15, 12)
+    agent = users(:bond)
+    tomorrow = Mouvement.create!(tool: tools(:tondeuse), user: agent, date: Date.new(2023, 6, 16), état: :réservé)
+    today = Mouvement.create!(tool: tools(:tondeuse), user: agent, date: Date.new(2023, 6, 15), état: :réservé)
+    yesterday = Mouvement.create!(tool: tools(:tondeuse), user: agent, date: Date.new(2023, 6, 14), état: :réservé)
+
+    agent.discard
+
+    assert_not Mouvement.exists?(tomorrow.id)
+    assert Mouvement.exists?(today.id)
+    assert Mouvement.exists?(yesterday.id)
+  end
+
+  test 'la désactivation d’un compte garde ses pannes déclarées à venir et les réservations à venir des autres comptes' do
+    travel_to Time.zone.local(2023, 6, 15, 12)
+    other_reservation = Mouvement.create!(tool: tools(:tondeuse), user: users(:martin_technique_paris),
+                                          date: Date.new(2023, 6, 16), état: :réservé)
+
+    users(:bond).discard
+
+    assert Mouvement.exists?(mouvements(:panne_taille_haie_mai_2024).id)
+    assert Mouvement.exists?(other_reservation.id)
+  end
+
   test 'les utilisateurs sont triés sans tenir compte des accents ni de la casse' do
     service = services(:menage)
     %w[Élan aiguille Zoé].each do |nom|

@@ -267,6 +267,13 @@
       <p class="py-4 text-sm text-slate-600">
         Êtes-vous certain(e) de vouloir désactiver cet utilisateur ? Cette action empêchera l'utilisateur de se connecter à son compte, mais vous pourrez le réactiver ultérieurement si nécessaire.
       </p>
+      <% future_reservations_count = @user.future_reservations.count %>
+      <% if future_reservations_count.positive? %>
+        <p class="mb-4 p-3 rounded-lg bg-amber-50 border border-amber-200 text-sm text-amber-800">
+          <%= pluralize(future_reservations_count, 'réservation de matériel à venir sera libérée et ne sera pas rendue en cas de réactivation',
+                        plural: 'réservations de matériel à venir seront libérées et ne seront pas rendues en cas de réactivation du compte') %>.
+        </p>
+      <% end %>
       <div class="modal-action">
         <form method="dialog">
           <button class="btn btn-ghost">Annuler</button>
